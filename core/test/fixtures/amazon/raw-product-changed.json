@@ -1,0 +1,43 @@
+{
+  "_fixture_note": "Same listing as raw-product.json (asin B0FIXTURE1), captured 'later': rating down 4.4 -> 4.1, price up 34.9 -> 37.9 USD, reviews up 246 -> 300. Used only to exercise deterministic change analysis offline. No real product, seller, or reviewer data.",
+  "asin": "B0FIXTURE1",
+  "url": "https://www.amazon.com/dp/B0FIXTURE1",
+  "title": "Demo Handmade Ceramic Mug",
+  "brand": "Demo Samplebrand",
+  "price": { "value": 37.9, "currency": "USD" },
+  "listPrice": { "value": 39.9, "currency": "USD" },
+  "inStock": true,
+  "inStockText": "In Stock",
+  "stars": 4.1,
+  "reviewsCount": 300,
+  "starsBreakdown": { "5star": 55, "4star": 22, "3star": 12, "2star": 6, "1star": 5 },
+  "answeredQuestions": 4,
+  "description": "A handmade ceramic mug fixture used only for offline Product Intelligence tests.",
+  "features": ["Hand-thrown stoneware", "Dishwasher safe", "Holds 350ml"],
+  "thumbnailImage": "https://example.invalid/demo-mug-thumb.jpg",
+  "breadCrumbs": "Home & Kitchen > Kitchen & Dining > Drinkware > Mugs",
+  "variantAsins": ["B0FIXTURE2", "B0FIXTURE3"],
+  "variantAttributes": [{ "name": "Color", "value": "Blue" }],
+  "bestsellerRanks": [{ "category": "Mugs", "rank": 141 }],
+  "seller": {
+    "name": "Demo Samplebrand Store",
+    "id": "A0FIXTURESELLER",
+    "reviewsCount": 520,
+    "averageRating": 4.6
+  },
+  "locationText": null,
+  "aiReviewsSummary": {
+    "text": "Customers still praise the handmade look; a few more packaging complaints this period.",
+    "keywords": [
+      {
+        "name": "packaging",
+        "sentiment": "negative",
+        "text": "Several customers reported the box arriving damaged.",
+        "partialReviews": [
+          "Arrived with a cracked lid, packaging was too thin.",
+          "Box was crushed in transit again."
+        ]
+      }
+    ]
+  }
+}

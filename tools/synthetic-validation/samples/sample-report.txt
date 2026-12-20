@@ -1,0 +1,107 @@
+LAGRANGE — PRODUCT INTELLIGENCE REPORT
+Product Intelligence by PORTFOLIO
+
+Product:      Katlanır Kamp Sandalyesi — Deluxe (ÇĞİÖŞÜ test)
+Marketplace:  UNKNOWN
+ASIN:         B0EXPORT01
+Generated:    2026-10-06T21:37:25.073Z
+
+============================================================
+
+PRODUCT
+-------
+  Title: Katlanır Kamp Sandalyesi — Deluxe (ÇĞİÖŞÜ test)
+  Marketplace: UNKNOWN
+  ASIN: B0EXPORT01
+  Seller: Örnek Marka A.Ş. Store
+  Analyzed: 2026-10-06T21:37:25.073Z
+  Data: fixture capture (sample data)
+  Intelligence mode: DETERMINISTIC_ONLY
+
+OVERVIEW
+--------
+  Metrics available: 13 / 16
+  Findings: 1
+  Warnings: 1
+
+PRICE
+-----
+  Price: 449.9 TRY
+  Discount vs list price: 25% below list (449.9 vs 599.9 TRY)
+  Price / list-price coherence: price_below_list_price (list − price = 150 TRY)
+
+RATINGS & REVIEWS
+-----------------
+  Rating: 4.4 stars (good)
+  Review volume: 512 reviews (high)
+  Answered questions: 12 answered questions
+  Rating polarization: broadly_positive (score 0.42)
+  Rating / distribution consistency: distribution_below_reported (min deviation 0.33)
+  Star-distribution review coverage: unavailable — rating_distribution is a percentage source and carries no countable review total
+
+DATA QUALITY
+------------
+  Data completeness: 100% of expected evidence present
+  Evidence confidence: unavailable — no evidence row in this snapshot carries an explicit confidence score
+  Source freshness: 0h old (fresh)
+  Rating / review-count consistency: consistent
+
+CUSTOMER SATISFACTION
+---------------------
+  Tier: solid
+  Positive (4-5 star): 75%
+  Negative (1-2 star): 14%
+  Neutral (3 star): 11%
+  Net satisfaction: 61%
+  Evidence strength: high
+
+WHAT MOVED
+----------
+No individual star bucket shifted by 2 points or more across 3 observations.
+
+RATING TRAJECTORY
+-----------------
+Health: improving. Rating quality 3.6 → 4.4 (+0.8); Customer satisfaction 75% → 75% (0 pts) — improved over 3 observations spanning 0h.
+  Rating quality: 3.6 → 4.4 (up)
+  Customer satisfaction: 75% → 75% (flat)
+
+FINDINGS
+--------
+  - [notable_discount] Listing is priced 25% below its list price (449.9 vs 599.9 TRY).
+
+WARNINGS
+--------
+  - evidence confidence unknown: no evidence row in this snapshot carries an explicit confidence score
+
+CHANGES SINCE THE PREVIOUS OBSERVATION
+--------------------------------------
+  - Rating quality: 4 → 4.4 (up 10%)
+  - Aggregate rating / distribution consistency: 0 → 0.33 rating_points (+0.33)
+
+CLASSIFIED CHANGES (FAVORABLE / UNFAVORABLE)
+--------------------------------------------
+1 material change(s) of 16 compared — 1 favorable, 0 unfavorable.
+  - Rating quality: 4 → 4.4 stars (favorable)
+
+HISTORY
+-------
+3 observations, 2026-10-06T21:37:24.983Z → 2026-10-06T21:37:25.065Z (0h span)
+  Price observation: 449.9 → 449.9 [flat] (net 0, 0%)
+  Rating quality: 3.6 → 4.4 [increasing] (net +0.8, 22.22%)
+  Review volume: 512 → 512 [flat] (net 0, 0%)
+  Answered question count: 12 → 12 [flat] (net 0, 0%)
+  Discount vs list price: 25 → 25 [flat] (net 0)
+  Data completeness: 1 → 1 [flat] (net 0)
+  Evidence confidence: 0 observation(s) — insufficient_data
+  Rating polarization: 0.42 → 0.42 [flat] (net 0)
+  Customer satisfaction: 0.75 → 0.75 [flat] (net 0)
+  Aggregate rating / distribution consistency: 0.31 → 0.33 [fluctuating] (net +0.02)
+  Star-distribution review coverage: 0 observation(s) — insufficient_data
+  Price vs list-price coherence: 150 → 150 [flat] (net 0)
+  Customer review theme coverage: 0 observation(s) — insufficient_data
+
+UNAVAILABLE DATA
+----------------
+  - Star-distribution review coverage: rating_distribution is a percentage source and carries no countable review total
+  - Evidence confidence: no evidence row in this snapshot carries an explicit confidence score
+  - Customer review theme coverage: no customer_review_theme evidence captured

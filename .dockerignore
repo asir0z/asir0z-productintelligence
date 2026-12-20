@@ -1,0 +1,17 @@
+.git
+.gitignore
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules
+**/.next
+**/coverage
+**/data
+**/demo-assets
+**/*.log
+scratch/
+tmp/
+data/
+secrets/
+*.sqlite
+*.db

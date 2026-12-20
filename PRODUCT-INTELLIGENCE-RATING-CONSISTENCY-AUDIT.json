@@ -1,0 +1,75 @@
+{
+  "audit_version": "agent-c-rating-consistency-v1",
+  "date": "2026-08-31",
+  "status": "IMPLEMENTED",
+  "baseline": {
+    "merged_pr": 5,
+    "merge_strategy": "merge_commit",
+    "merge_commit": "e6efe3bbe77daeef519447c6eeba27f7c2074258",
+    "branch": "main",
+    "head": "e6efe3bbe77daeef519447c6eeba27f7c2074258",
+    "preserved_untracked_evidence": [".claude-yolo/", ".codex-yolo/", "MISSION.md"]
+  },
+  "source": {
+    "reported_aggregate_rating": "Apify raw stars -> rating Evidence",
+    "distribution": "existing rating-distribution-v1 Evidence",
+    "paid_or_live_requests": 0
+  },
+  "uncertainty": {
+    "reported_rating": "nearest 0.1 star, clipped to 1..5",
+    "percentage_buckets": "nearest displayed decimal increment per bucket",
+    "constraint": "five latent bucket shares sum to exactly 1",
+    "count_buckets": "exact weighted mean"
+  },
+  "metric": {
+    "key": "rating_distribution_consistency",
+    "method": "rating-distribution-consistency-v1",
+    "numeric_field": "minimumDeviation",
+    "unit": "rating_points",
+    "classifications": [
+      "consistent_with_rounding",
+      "distribution_below_reported",
+      "distribution_above_reported"
+    ],
+    "partial_overlap": "UNAVAILABLE: insufficient precision",
+    "claims_excluded": ["manipulation", "fraud", "fake reviews", "authenticity", "quality", "causation"]
+  },
+  "integration": {
+    "evidence_ids": ["rating", "rating_distribution"],
+    "analyzer": "deterministic-v1",
+    "diff": "minimumDeviation delta plus classification change",
+    "history_numeric": "minimumDeviation with unavailable gaps",
+    "history_categorical": "classification change-only timeline",
+    "backward_compatibility": "legacy distributions without precision metadata yield UNAVAILABLE"
+  },
+  "validation": {
+    "core_tests": { "status": "PASS", "count": 160, "baseline": 149, "delta": 11 },
+    "db_migrations": { "status": "PASS", "applied": ["001_initial.sql", "002_analysis_reports.sql"] },
+    "db_integrity": "PASS",
+    "db_foreign_keys": "PASS",
+    "fixture_cli_smoke": "PASS",
+    "web_typecheck": "PASS",
+    "web_lint": "PASS",
+    "web_build": "PASS",
+    "web_vulnerabilities": 0,
+    "secret_pattern_scan": "PASS",
+    "git_diff_check": "PASS",
+    "avoidable_warnings": 0,
+    "transient_failures": [
+      "One mission-authored expected lower bound omitted latent mass behind displayed 0% buckets; corrected before final 160/160 run."
+    ]
+  },
+  "changes": {
+    "dependency_changes": false,
+    "schema_changes": false,
+    "web_ui_changes": false,
+    "ai_contract_changes": false
+  },
+  "git": {
+    "branch": "core/rating-consistency",
+    "commits": ["40552c4", "8b0d342"],
+    "pr_url": "https://example.invalid/portfolio/portfolio-productintelligence/pull/6",
+    "merged": false
+  },
+  "next_slice": "Expose answered_questions as a deterministic count metric with additive diff/history and unavailable-gap semantics."
+}

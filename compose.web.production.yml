@@ -1,0 +1,84 @@
+name: lagrange-web
+
+x-runtime-security: &runtime-security
+  image: lagrange-web:${LAGRANGE_WEB_IMAGE_TAG:-local}
+  read_only: true
+  init: true
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+
+services:
+  data-init:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    image: lagrange-web:${LAGRANGE_WEB_IMAGE_TAG:-local}
+    user: "0:0"
+    read_only: true
+    network_mode: none
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+    command: ["chown", "-R", "1001:1001", "/data"]
+    volumes:
+      - lagrange_auth_data:/data
+
+  web:
+    <<: *runtime-security
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      data-init:
+        condition: service_completed_successfully
+    environment:
+      LAGRANGE_AUTH_DB_PATH: /data/auth.db
+      LAGRANGE_ALLOWED_ORIGINS: ${LAGRANGE_ALLOWED_ORIGINS:-}
+      PI_CORE_API_URL: ${PI_CORE_API_URL:?Set PI_CORE_API_URL in the production env file}
+    ports:
+      - "127.0.0.1:${LAGRANGE_WEB_PORT:-3000}:3000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m
+    volumes:
+      - lagrange_auth_data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  owner-bootstrap:
+    <<: *runtime-security
+    profiles: ["admin"]
+    restart: "no"
+    network_mode: none
+    depends_on:
+      data-init:
+        condition: service_completed_successfully
+    environment:
+      LAGRANGE_AUTH_DB_PATH: /data/auth.db
+      LAGRANGE_OWNER_EMAIL: ${LAGRANGE_OWNER_EMAIL:?Set LAGRANGE_OWNER_EMAIL in the production env file}
+    command: ["node", "apps/web/scripts/bootstrap-owner.ts", "--password-file", "/run/secrets/owner_password"]
+    volumes:
+      - lagrange_auth_data:/data
+    secrets:
+      - owner_password
+
+volumes:
+  lagrange_auth_data:
+    name: ${LAGRANGE_AUTH_VOLUME:-lagrange_web_auth_data}
+
+secrets:
+  owner_password:
+    file: ${LAGRANGE_OWNER_PASSWORD_FILE:-./secrets/owner-password.txt}

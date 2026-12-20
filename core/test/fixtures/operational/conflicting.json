@@ -1,0 +1,10 @@
+[
+  {
+    "externalProductId": "SELLER-SKU-001",
+    "periodStart": "2026-01-01T00:00:00.000Z",
+    "periodEnd": "2026-02-01T00:00:00.000Z",
+    "unitsSold": 501,
+    "returnUnits": 65,
+    "grossRevenue": { "amount": 15950, "currency": "USD" }
+  }
+]

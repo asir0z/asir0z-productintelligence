@@ -1,0 +1,160 @@
+{
+  "id": "12b173b8-2556-4f53-9312-2b605a9970b3",
+  "listingId": "c061af6f-a9b1-498e-be58-0b8871517251",
+  "items": [
+    {
+      "id": "54e27056-3134-463e-b25d-34c9b2c91396",
+      "classification": "WEAKNESS",
+      "observation": "Recurring customer complaint theme \"packaging\" (2 quoted review fragments): Multiple customers reported the box arriving damaged..",
+      "evidenceIds": [
+        "b8c18eac-b060-4faa-8814-f7421269dc23",
+        "5ab1fb11-5273-42e3-97eb-438b203e201d",
+        "9ed1e304-4b9c-41fc-ad75-b3c496ff8e53",
+        "f16e5692-83ad-436d-a250-c9d333be0f72",
+        "3f7c6af5-2941-4a22-bd48-297490c59e58",
+        "1dcf1e36-2570-40e1-9e82-97c25c69c807",
+        "03a1aea7-de66-4756-907b-388cda91bdf1"
+      ],
+      "context": "On \"Customer satisfaction (satisfied share)\", \"Demo Mass-Market Ceramic Mug\" leads this subject by 0.04; this subject trails on the same dimension the complaint theme relates to.",
+      "temporalSignal": null,
+      "opportunity": "Investigate and address the underlying cause of this recurring complaint — a competitor currently shows a stronger position on \"Customer satisfaction (satisfied share)\".",
+      "expectedOutcome": "Subsequent observations show fewer negative theme signals and no further deterioration in the related metric.",
+      "verificationMetricKeys": [
+        "customer_theme_coverage",
+        "customer_satisfaction"
+      ],
+      "confidence": "HIGH",
+      "priority": "HIGH",
+      "priorityReasons": [
+        "RECURRING_NEGATIVE_CUSTOMER_SIGNAL",
+        "COMPETITIVE_DISADVANTAGE"
+      ],
+      "decisionSufficiency": "PARTIAL",
+      "knowledgeGaps": [
+        "Return/damage-rate or operational incidence evidence is unavailable; the complaint theme is supported but its true commercial scale is unknown."
+      ],
+      "missingEvidence": [],
+      "nextBestInformation": [
+        "acquire operational return/damage-rate metrics to determine if the review theme represents a broad operational failure or a vocal minority"
+      ],
+      "sourceDomains": [
+        "product",
+        "customer",
+        "competitor"
+      ],
+      "messageKey": "complaint_disadvantage",
+      "messageParams": {
+        "dimensionKey": "customer_satisfaction",
+        "dimensionLabel": "Customer satisfaction (satisfied share)",
+        "leaderLabel": "Demo Mass-Market Ceramic Mug",
+        "gap": 0.04
+      }
+    },
+    {
+      "id": "e0ea2920-75e1-49ad-aed5-d412aff39b2e",
+      "classification": "OPPORTUNITY",
+      "observation": "Recurring customer praise theme \"handmade look\" (2 quoted review fragments): Customers love the artisanal, handmade appearance..",
+      "evidenceIds": [
+        "08edd2d5-f5e9-42b6-82a4-a58c12764f27"
+      ],
+      "context": "A competitor comparison was available but did not establish a clear competitive lead on a related dimension.",
+      "temporalSignal": "Rating quality 4.4 → 4.6 (+0.2); Customer satisfaction 82% → 86% (+4 pts) — improved over 3 analyses spanning 0h.",
+      "opportunity": "Consider leveraging this recurring customer praise in product positioning or marketing.",
+      "expectedOutcome": "Subsequent observations maintain this positive theme.",
+      "verificationMetricKeys": [
+        "customer_theme_coverage"
+      ],
+      "confidence": "MEDIUM",
+      "priority": "MEDIUM",
+      "priorityReasons": [
+        "RECURRING_POSITIVE_CUSTOMER_SIGNAL",
+        "IMPROVING_TRAJECTORY"
+      ],
+      "decisionSufficiency": "PARTIAL",
+      "knowledgeGaps": [
+        "Conversion, engagement, and preference-lift evidence are unavailable; the positive theme exists but its actual impact on buyer behavior is unproven."
+      ],
+      "missingEvidence": [],
+      "nextBestInformation": [
+        "acquire conversion or engagement metrics to validate whether emphasizing this attribute drives material business value"
+      ],
+      "sourceDomains": [
+        "product",
+        "customer",
+        "competitor",
+        "temporal"
+      ],
+      "messageKey": "praise_no_advantage",
+      "messageParams": {
+        "ratingTrajectory": {
+          "trajectoryId": "rating-trajectory-v1",
+          "observations": 3,
+          "spanHours": 0,
+          "health": "improving",
+          "signals": [
+            {
+              "key": "rating_quality",
+              "label": "Rating quality",
+              "weight": "primary",
+              "assessed": "up",
+              "first": 4.4,
+              "last": 4.6,
+              "unit": null,
+              "netChange": {
+                "abs": 0.2,
+                "pct": 4.55,
+                "direction": "up"
+              },
+              "trend": "increasing"
+            },
+            {
+              "key": "customer_satisfaction",
+              "label": "Customer satisfaction",
+              "weight": "primary",
+              "assessed": "up",
+              "first": 0.82,
+              "last": 0.86,
+              "unit": "ratio",
+              "netChange": {
+                "abs": 0.04,
+                "pct": null,
+                "direction": "up"
+              },
+              "trend": "increasing"
+            },
+            {
+              "key": "review_volume",
+              "label": "Review volume",
+              "weight": "context",
+              "assessed": "up",
+              "first": 246,
+              "last": 402,
+              "unit": "reviews",
+              "netChange": {
+                "abs": 156,
+                "pct": 63.41,
+                "direction": "up"
+              },
+              "trend": "increasing"
+            }
+          ],
+          "rationale": "Rating quality 4.4 → 4.6 (+0.2); Customer satisfaction 82% → 86% (+4 pts) — improved over 3 analyses spanning 0h.",
+          "evidenceStatus": "verified_chronological_source_times",
+          "method": "rating-trajectory-v1: primary signal direction follows the signed net change (positive=up, negative=down, zero=flat); improving = >=1 up & 0 down, eroding = >=1 down & 0 up, volatile = primaries disagree or a primary fluctuated with no net move, stable = all flat, insufficient_data = <2 comparable analyses; review_volume is context only and never changes the verdict; no AI, no causation/demand inference"
+        }
+      }
+    }
+  ],
+  "decisionSufficiency": "PARTIAL",
+  "knowledgeGaps": [],
+  "missingEvidence": [],
+  "nextBestInformation": [],
+  "inputsUsed": {
+    "product": true,
+    "competitor": true,
+    "customer": true,
+    "temporal": true
+  },
+  "generatedAt": "2026-10-07T11:51:13.341Z",
+  "analyzerId": "decision-v1"
+}

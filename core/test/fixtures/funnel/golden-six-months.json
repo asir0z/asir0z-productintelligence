@@ -1,0 +1,8 @@
+[
+  { "externalProductId": "STORE-PRODUCT-77", "measurementDefinition": "store-sessions-def-a", "periodStart": "2026-01-01", "periodEnd": "2026-02-01", "impressions": 12000, "sessions": 1000, "productViews": 800, "addToCart": 160, "checkoutStarts": 110, "purchases": 80 },
+  { "externalProductId": "STORE-PRODUCT-77", "measurementDefinition": "store-sessions-def-a", "periodStart": "2026-02-01", "periodEnd": "2026-03-01", "impressions": 13000, "sessions": 1100, "productViews": 880, "addToCart": 185, "checkoutStarts": 125, "purchases": 92 },
+  { "externalProductId": "STORE-PRODUCT-77", "measurementDefinition": "store-sessions-def-a", "periodStart": "2026-03-01", "periodEnd": "2026-04-01", "impressions": 12500, "sessions": 1050, "productViews": 840, "addToCart": 170, "checkoutStarts": 118, "purchases": 85 },
+  { "externalProductId": "STORE-PRODUCT-77", "measurementDefinition": "store-sessions-def-a", "periodStart": "2026-04-01", "periodEnd": "2026-05-01", "impressions": 14000, "sessions": 1200, "productViews": 960, "addToCart": 200, "checkoutStarts": 140, "purchases": 100 },
+  { "externalProductId": "STORE-PRODUCT-77", "measurementDefinition": "store-sessions-def-a", "periodStart": "2026-05-01", "periodEnd": "2026-06-01", "impressions": 14500, "sessions": 1250, "productViews": 1000, "addToCart": 210, "checkoutStarts": 146, "purchases": 104 },
+  { "externalProductId": "STORE-PRODUCT-77", "measurementDefinition": "store-sessions-def-a", "periodStart": "2026-06-01", "periodEnd": "2026-07-01", "impressions": 15000, "sessions": 1300, "productViews": 1040, "addToCart": 220, "checkoutStarts": 152, "purchases": 110 }
+]

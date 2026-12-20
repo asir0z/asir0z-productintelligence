@@ -1,0 +1,88 @@
+LAGRANGE — PRODUCT INTELLIGENCE REPORT
+Product Intelligence by PORTFOLIO
+
+Product:      Saved ceramic mug
+Marketplace:  amazon.com
+ASIN:         B0SAVED001
+Generated:    2020-01-04T00:00:00.000Z
+
+============================================================
+
+PRODUCT
+-------
+  Title: Saved ceramic mug
+  Marketplace: amazon.com
+  ASIN: B0SAVED001
+  Source URL: https://www.amazon.com/dp/B0SAVED001
+  Seller: —
+  Analyzed: 2020-01-04T00:00:00.000Z
+  Data: fixture capture (sample data)
+  Intelligence mode: DETERMINISTIC_ONLY
+
+OVERVIEW
+--------
+  Metrics available: 1 / 1
+  Findings: 1
+  Warnings: 0
+
+PRICE
+-----
+  Price: 31.9 USD
+  Discount vs list price: —
+  Price / list-price coherence: —
+
+RATINGS & REVIEWS
+-----------------
+  Rating: —
+  Review volume: —
+  Answered questions: —
+  Rating polarization: —
+  Rating / distribution consistency: —
+  Star-distribution review coverage: —
+
+DATA QUALITY
+------------
+  Data completeness: —
+  Evidence confidence: —
+  Source freshness: —
+  Rating / review-count consistency: —
+
+CUSTOMER SATISFACTION
+---------------------
+Unavailable — no customer-satisfaction signal.
+
+WHAT MOVED
+----------
+Needs at least two analyses with a usable rating distribution — not enough history yet.
+
+RATING TRAJECTORY
+-----------------
+Needs at least two analyses — not enough history yet.
+
+FINDINGS
+--------
+  - [price_observation] Saved price evidence
+
+VOICE OF CUSTOMER
+-----------------
+No customer themes found
+
+WARNINGS
+--------
+No warnings.
+
+CHANGES SINCE THE PREVIOUS OBSERVATION
+--------------------------------------
+  - Price: 30.9 → 31.9 USD (up 3.24%)
+
+CLASSIFIED CHANGES (FAVORABLE / UNFAVORABLE)
+--------------------------------------------
+No baseline to compare against yet.
+
+HISTORY
+-------
+Needs at least two analyses for this product.
+
+UNAVAILABLE DATA
+----------------
+Every tracked metric is available for this capture.

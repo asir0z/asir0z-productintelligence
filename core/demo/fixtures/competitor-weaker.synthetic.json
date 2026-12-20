@@ -1,0 +1,74 @@
+{
+  "_fixture_note": "DEMO / SYNTHETIC - invented values for the Samplebrand demo only (2026-10-11). Derived from test/fixtures/amazon/raw-product-competitor.json with a weaker rating so the ADVANTAGE rule can be shown. Not a real product, seller or review.",
+  "asin": "B0DEMOWEAK",
+  "url": "https://www.amazon.com/dp/B0DEMOWEAK",
+  "title": "Demo Generic Ceramic Mug (SYNTHETIC)",
+  "brand": "DemoGeneric",
+  "price": {
+    "value": 19.99,
+    "currency": "USD"
+  },
+  "listPrice": {
+    "value": 19.99,
+    "currency": "USD"
+  },
+  "inStock": true,
+  "inStockText": "In Stock",
+  "stars": 4.1,
+  "reviewsCount": 180,
+  "starsBreakdown": {
+    "5star": 55,
+    "4star": 22,
+    "3star": 10,
+    "2star": 6,
+    "1star": 7
+  },
+  "answeredQuestions": 11,
+  "description": "A mass-market ceramic mug fixture used only for offline Product Intelligence Competitor Intelligence tests.",
+  "features": [
+    "Microwave safe",
+    "Dishwasher safe",
+    "Holds 400ml",
+    "Set of 4"
+  ],
+  "thumbnailImage": "https://example.invalid/demo-megaware-mug-thumb.jpg",
+  "breadCrumbs": "Home & Kitchen > Kitchen & Dining > Drinkware > Mugs",
+  "variantAsins": [],
+  "variantAttributes": [],
+  "bestsellerRanks": [
+    {
+      "category": "Mugs",
+      "rank": 412
+    }
+  ],
+  "seller": {
+    "name": "Demo Generic Seller (SYNTHETIC)",
+    "id": "A0DEMOWEAKSELLER",
+    "reviewsCount": 900,
+    "averageRating": 4.2
+  },
+  "locationText": null,
+  "aiReviewsSummary": {
+    "text": "Customers praise durability and value; a few mention the design feels generic.",
+    "keywords": [
+      {
+        "name": "durability",
+        "sentiment": "positive",
+        "text": "Customers report the mugs hold up well to daily use and dishwashing.",
+        "partialReviews": [
+          "Survived the dishwasher hundreds of times, no chips.",
+          "Very sturdy for the price."
+        ]
+      },
+      {
+        "name": "packaging",
+        "sentiment": "positive",
+        "text": "Customers note the set arrives well protected.",
+        "partialReviews": [
+          "Arrived in a sturdy box, nothing broken.",
+          "Well packaged, no damage."
+        ]
+      }
+    ]
+  }
+}

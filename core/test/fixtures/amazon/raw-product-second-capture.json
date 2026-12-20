@@ -1,0 +1,52 @@
+{
+  "_fixture_note": "Second capture of the SAME product as raw-product.json (asin B0FIXTURE1), for testing deterministic change detection between consecutive analyses. Only price, listPrice-derived discount, stars and reviewsCount move; every other field is identical to raw-product.json. Invented placeholder values, not a live run.",
+  "asin": "B0FIXTURE1",
+  "url": "https://www.amazon.com/dp/B0FIXTURE1",
+  "title": "Demo Handmade Ceramic Mug",
+  "brand": "Demo Samplebrand",
+  "price": { "value": 31.9, "currency": "USD" },
+  "listPrice": { "value": 39.9, "currency": "USD" },
+  "inStock": true,
+  "inStockText": "In Stock",
+  "stars": 4.6,
+  "reviewsCount": 402,
+  "starsBreakdown": { "5star": 70, "4star": 16, "3star": 7, "2star": 4, "1star": 3 },
+  "answeredQuestions": 5,
+  "description": "A handmade ceramic mug fixture used only for offline Product Intelligence tests.",
+  "features": ["Hand-thrown stoneware", "Dishwasher safe", "Holds 350ml"],
+  "thumbnailImage": "https://example.invalid/demo-mug-thumb.jpg",
+  "breadCrumbs": "Home & Kitchen > Kitchen & Dining > Drinkware > Mugs",
+  "variantAsins": ["B0FIXTURE2", "B0FIXTURE3"],
+  "variantAttributes": [{ "name": "Color", "value": "Blue" }],
+  "bestsellerRanks": [{ "category": "Mugs", "rank": 94 }],
+  "seller": {
+    "name": "Demo Samplebrand Store",
+    "id": "A0FIXTURESELLER",
+    "reviewsCount": 540,
+    "averageRating": 4.6
+  },
+  "locationText": null,
+  "aiReviewsSummary": {
+    "text": "Customers frequently praise the handmade look and mention packaging issues.",
+    "keywords": [
+      {
+        "name": "packaging",
+        "sentiment": "negative",
+        "text": "Multiple customers reported the box arriving damaged.",
+        "partialReviews": [
+          "Arrived with a cracked lid, packaging was too thin.",
+          "Box was crushed in transit, mug was fine though."
+        ]
+      },
+      {
+        "name": "handmade look",
+        "sentiment": "positive",
+        "text": "Customers love the artisanal, handmade appearance.",
+        "partialReviews": [
+          "Beautiful handmade finish, looks better than the photos.",
+          "Love the imperfections, feels unique."
+        ]
+      }
+    ]
+  }
+}

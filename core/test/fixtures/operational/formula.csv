@@ -1,0 +1,2 @@
+externalProductId,periodStart,periodEnd,unitsSold
+SELLER-SKU-001,2026-01-01,2026-02-01,=SUM(A1:A9)

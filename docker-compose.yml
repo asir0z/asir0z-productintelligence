@@ -1,0 +1,94 @@
+# Application stack definition — runtime operations live in Example Stack
+# Deploy: portfolio-stack/services/product-intelligence/
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    env_file:
+      - .env
+    volumes:
+      - n8n_data:/home/node/.n8n
+    networks:
+      - n8n_net
+    depends_on:
+      gotenberg:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5678/healthz >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # HTML → PDF conversion for Product Intelligence reports.
+  # Host: http://localhost:3001 | From n8n (Docker network): http://gotenberg:3000
+  gotenberg:
+    image: gotenberg/gotenberg:8-chromium
+    container_name: gotenberg
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    networks:
+      - n8n_net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/health >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  # Canonical Product Intelligence core execution boundary (Production
+  # Integration phase, core/src/server.js). NOT YET DEPLOYED LIVE — this
+  # definition exists so the shape is reviewable and reversible (delete the
+  # service block to fully undo), but applying it to the real Example Stack
+  # stack is a separate, operator-approved step. See
+  # docs/planning/PRODUCT-INTELLIGENCE-V1-PRODUCTION-INTEGRATION.md for
+  # exactly what that step requires and why it wasn't done this phase.
+  #
+  # No host port is published — same pattern as gotenberg. n8n reaches this
+  # over the shared n8n_net bridge network at http://pi-core:8890, never
+  # from outside docker. PI_CORE_HOST=0.0.0.0 here is required for
+  # container-to-container reachability on that private network and is NOT
+  # a public bind — core/src/server.js still defaults to 127.0.0.1 when run
+  # directly on a host (dev/CLI use), and only binds 0.0.0.0 because this
+  # compose file explicitly opts into it for the no-published-port
+  # container case.
+  pi-core:
+    build:
+      context: ./core
+    container_name: pi-core
+    restart: unless-stopped
+    environment:
+      - PI_CORE_HOST=0.0.0.0
+      - PI_CORE_PORT=8890
+      - PI_CORE_DB_PATH=/data/product-intelligence.db
+      - PI_CORE_ALLOW_NEW_APIFY_RUN=false
+      - APIFY_TOKEN=${APIFY_TOKEN:-}
+      # AI interpretation for the n8n path now comes only from pi-core (the
+      # n8n LangChain agents were removed). Default `null` = deterministic-
+      # only, no paid calls; opt in with PI_INTELLIGENCE_PROVIDER=openai.
+      - PI_INTELLIGENCE_PROVIDER=${PI_INTELLIGENCE_PROVIDER:-null}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - PI_OPENAI_MODEL=${PI_OPENAI_MODEL:-gpt-4o-mini}
+    networks:
+      - n8n_net
+    volumes:
+      - pi_core_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8890/ready >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  n8n_data:
+    external: true
+  pi_core_data:
+
+networks:
+  n8n_net:
+    driver: bridge

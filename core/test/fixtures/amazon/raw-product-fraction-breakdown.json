@@ -1,0 +1,81 @@
+{
+  "_fixture_note": "Synthetic: identical to raw-product.json except starsBreakdown, rewritten as 0-1 fractions (the shape a real junglee/amazon-crawler capture returned on 2026-10-03, e.g. {\"5star\":0.62,...} summing to 1.0). Regression fixture for fraction-scale normalization; no real product data.",
+  "asin": "B0FIXTURE1",
+  "url": "https://www.amazon.com/dp/B0FIXTURE1",
+  "title": "Demo Handmade Ceramic Mug",
+  "brand": "Demo Samplebrand",
+  "price": {
+    "value": 34.9,
+    "currency": "USD"
+  },
+  "listPrice": {
+    "value": 39.9,
+    "currency": "USD"
+  },
+  "inStock": true,
+  "inStockText": "In Stock",
+  "stars": 4.4,
+  "reviewsCount": 246,
+  "starsBreakdown": {
+    "5star": 0.62,
+    "4star": 0.2,
+    "3star": 0.09,
+    "2star": 0.05,
+    "1star": 0.04
+  },
+  "answeredQuestions": 3,
+  "description": "A handmade ceramic mug fixture used only for offline Product Intelligence tests.",
+  "features": [
+    "Hand-thrown stoneware",
+    "Dishwasher safe",
+    "Holds 350ml"
+  ],
+  "thumbnailImage": "https://example.invalid/demo-mug-thumb.jpg",
+  "breadCrumbs": "Home & Kitchen > Kitchen & Dining > Drinkware > Mugs",
+  "variantAsins": [
+    "B0FIXTURE2",
+    "B0FIXTURE3"
+  ],
+  "variantAttributes": [
+    {
+      "name": "Color",
+      "value": "Blue"
+    }
+  ],
+  "bestsellerRanks": [
+    {
+      "category": "Mugs",
+      "rank": 128
+    }
+  ],
+  "seller": {
+    "name": "Demo Samplebrand Store",
+    "id": "A0FIXTURESELLER",
+    "reviewsCount": 512,
+    "averageRating": 4.6
+  },
+  "locationText": null,
+  "aiReviewsSummary": {
+    "text": "Customers frequently praise the handmade look and mention packaging issues.",
+    "keywords": [
+      {
+        "name": "packaging",
+        "sentiment": "negative",
+        "text": "Multiple customers reported the box arriving damaged.",
+        "partialReviews": [
+          "Arrived with a cracked lid, packaging was too thin.",
+          "Box was crushed in transit, mug was fine though."
+        ]
+      },
+      {
+        "name": "handmade look",
+        "sentiment": "positive",
+        "text": "Customers love the artisanal, handmade appearance.",
+        "partialReviews": [
+          "Beautiful handmade finish, looks better than the photos.",
+          "Love the imperfections, feels unique."
+        ]
+      }
+    ]
+  }
+}

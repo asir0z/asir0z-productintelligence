@@ -1,0 +1,68 @@
+# =============================================================================
+# n8n Docker Project
+# =============================================================================
+#
+# Tracked in git:
+#   workflows/             Version-controlled workflow exports
+#   templates/             HTML report templates
+#   scripts/               PowerShell + bash operational scripts
+#   scripts/sh/            macOS / Linux helpers
+#   docker-compose.yml     n8n + Gotenberg
+#   .env.example           Safe environment template
+#   README.md              Documentation
+#   Manager.ps1 / .bat     Interactive manager (Windows)
+#   start.bat / stop.bat   Quick launchers (Windows)
+#
+# =============================================================================
+
+# --- Secrets -----------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# --- Runtime & backup data ---------------------------------------------------
+n8n_data/
+backup/
+
+# --- Databases ---------------------------------------------------------------
+*.db
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# --- Logs --------------------------------------------------------------------
+logs/
+*.log
+
+# --- OS & editor -------------------------------------------------------------
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# --- Web app (apps/web) ------------------------------------------------------
+apps/web/node_modules/
+apps/web/.next/
+apps/web/.env
+apps/web/.env.local
+apps/web/evidence/
+build/
+dist/
+
+# --- Stale autonomous-session scratch (mission prompts / snapshots fed to a
+# prior agent run, not canonical docs — the real canonical docs are the
+# dated PRODUCT-INTELLIGENCE-*-AUDIT.md/.json files, which stay tracked) ----
+/.claude-yolo/
+/.codex-yolo/
+/MISSION.md
+/PRODUCT-INTELLIGENCE-UNATTENDED-CONTINUATION-*.md
+
+# --- Local one-shot agent artifacts (already-applied codemod scripts and
+# planOnly output samples; regenerable, not canonical) ------------------------
+/scratch/
+/full_plan.json
+
+!.env.production.example

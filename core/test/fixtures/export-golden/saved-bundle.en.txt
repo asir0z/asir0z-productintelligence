@@ -1,0 +1,101 @@
+LAGRANGE — PRODUCT INTELLIGENCE REPORT
+Product Intelligence by PORTFOLIO
+
+Product:      Saved ceramic mug
+Marketplace:  amazon.com
+ASIN:         B0SAVED001
+Generated:    2020-01-04T00:00:00.000Z
+
+============================================================
+
+PRODUCT
+-------
+  Title: Saved ceramic mug
+  Marketplace: amazon.com
+  ASIN: B0SAVED001
+  Source URL: https://www.amazon.com/dp/B0SAVED001
+  Seller: —
+  Analyzed: 2020-01-04T00:00:00.000Z
+  Data: fixture capture (sample data)
+  Intelligence mode: DETERMINISTIC_ONLY
+
+SAVED HISTORICAL RESULT
+-----------------------
+  Report generated: 2020-01-04T00:00:00.000Z
+  Analysis generated: 2020-01-04T00:00:00.000Z
+  Source observation time (sample time for fixtures): Unknown
+  - Historical report: freshness is as reported at generation time. Analyses may reuse the same capture; analysis counts are not independent marketplace observation counts.
+
+OVERVIEW
+--------
+  Metrics available: 1 / 1
+  Findings: 1
+  Warnings: 0
+
+PRICE
+-----
+  Price: 31.9 USD
+  Discount vs list price: —
+  Price / list-price coherence: —
+
+RATINGS & REVIEWS
+-----------------
+  Rating: —
+  Review volume: —
+  Answered questions: —
+  Rating polarization: —
+  Rating / distribution consistency: —
+  Star-distribution review coverage: —
+
+DATA QUALITY
+------------
+  Data completeness: —
+  Evidence confidence: —
+  Source freshness: —
+  Rating / review-count consistency: —
+
+CUSTOMER SATISFACTION
+---------------------
+Unavailable — no customer-satisfaction signal.
+
+WHAT MOVED
+----------
+Needs at least two analyses with a usable rating distribution — not enough history yet.
+
+RATING TRAJECTORY
+-----------------
+Health: insufficient_data. No marketplace-trend verdict: source observation times are not independently verified (unknown_source_time).
+  rating_quality: no data (unavailable)
+  customer_satisfaction: no data (unavailable)
+
+FINDINGS
+--------
+  - [price_observation] Saved price evidence
+
+VOICE OF CUSTOMER
+-----------------
+No customer themes found
+
+WARNINGS
+--------
+No warnings.
+
+CHANGES SINCE THE PREVIOUS OBSERVATION
+--------------------------------------
+  - Price: 30.9 → 31.9 USD (up 3.24%)
+
+CLASSIFIED CHANGES (FAVORABLE / UNFAVORABLE)
+--------------------------------------------
+1 material change(s) of 1 compared — 0 favorable, 1 unfavorable.
+  - Price: 30.9 → 31.9 USD (unfavorable)
+
+HISTORY
+-------
+3 analyses, 2020-01-02T00:00:00.000Z → 2020-01-04T00:00:00.000Z (48h span)
+0 distinct source observation time(s); source time unknown for 3 analysis(es).
+No marketplace-trend verdict. The rows below describe analysis-to-analysis movement only.
+  Price: 29.9 → 31.9 [increasing] (net +2, 6.69%)
+
+UNAVAILABLE DATA
+----------------
+Every tracked metric is available for this capture.

@@ -1,0 +1,52 @@
+{
+  "_fixture_note": "Composite reconstruction, NOT a captured live Apify run — see core/test/fixtures/amazon/README.md for exact provenance and sanitization notes. No real product, seller, or reviewer data. A distinct ASIN/product from raw-product*.json, added 2026-09-15 specifically so the Competitor/Decision Intelligence demo path has a genuinely different product to compare against — raw-product.json's three captures (raw-product.json, raw-product-changed.json, raw-product-second-capture.json) share ONE asin (temporal snapshots of the same listing) and must never be used as \"competitors\" of each other.",
+  "asin": "B0COMPETE1",
+  "url": "https://www.amazon.com/dp/B0COMPETE1",
+  "title": "Demo Mass-Market Ceramic Mug",
+  "brand": "Demo MegaWare",
+  "price": { "value": 12.99, "currency": "USD" },
+  "listPrice": { "value": 14.99, "currency": "USD" },
+  "inStock": true,
+  "inStockText": "In Stock",
+  "stars": 4.6,
+  "reviewsCount": 3800,
+  "starsBreakdown": { "5star": 72, "4star": 18, "3star": 6, "2star": 3, "1star": 1 },
+  "answeredQuestions": 11,
+  "description": "A mass-market ceramic mug fixture used only for offline Product Intelligence Competitor Intelligence tests.",
+  "features": ["Microwave safe", "Dishwasher safe", "Holds 400ml", "Set of 4"],
+  "thumbnailImage": "https://example.invalid/demo-megaware-mug-thumb.jpg",
+  "breadCrumbs": "Home & Kitchen > Kitchen & Dining > Drinkware > Mugs",
+  "variantAsins": [],
+  "variantAttributes": [],
+  "bestsellerRanks": [{ "category": "Mugs", "rank": 14 }],
+  "seller": {
+    "name": "Demo MegaWare Store",
+    "id": "A0COMPETESELLER",
+    "reviewsCount": 41200,
+    "averageRating": 4.5
+  },
+  "locationText": null,
+  "aiReviewsSummary": {
+    "text": "Customers praise durability and value; a few mention the design feels generic.",
+    "keywords": [
+      {
+        "name": "durability",
+        "sentiment": "positive",
+        "text": "Customers report the mugs hold up well to daily use and dishwashing.",
+        "partialReviews": [
+          "Survived the dishwasher hundreds of times, no chips.",
+          "Very sturdy for the price."
+        ]
+      },
+      {
+        "name": "packaging",
+        "sentiment": "positive",
+        "text": "Customers note the set arrives well protected.",
+        "partialReviews": [
+          "Arrived in a sturdy box, nothing broken.",
+          "Well packaged, no damage."
+        ]
+      }
+    ]
+  }
+}

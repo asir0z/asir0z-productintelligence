@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Intelligence Report — {{product_name}}</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --border: #e5eaf0;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --footer: #9ca3af;
+      --radius: 14px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+      --max: 920px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .report {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 3rem;
+    }
+
+    /* —— Header —— */
+    .report-header {
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .report-header__eyebrow {
+      margin: 0 0 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 650;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .report-header__title {
+      margin: 0;
+      font-size: clamp(1.55rem, 4vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .report-header__meta {
+      margin: 0.65rem 0 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* —— Layout —— */
+    .hero {
+      display: grid;
+      gap: 1.15rem;
+      margin-bottom: 1.15rem;
+    }
+
+    @media (min-width: 680px) {
+      .hero {
+        grid-template-columns: 1fr minmax(180px, 220px);
+        align-items: stretch;
+      }
+    }
+
+    /* —— Cards —— */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.4rem 1.5rem;
+    }
+
+    .card__label {
+      margin: 0 0 0.7rem;
+      font-size: 0.68rem;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .card__title {
+      margin: 0 0 0.9rem;
+      font-size: 1.05rem;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    /* —— Product info —— */
+    .product-info__name {
+      margin: 0 0 1.05rem;
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+      font-weight: 650;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+    }
+
+    .product-info__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem 1.25rem;
+    }
+
+    @media (min-width: 560px) {
+      .product-info__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 780px) {
+      .product-info__grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .product-info__item dt {
+      margin: 0;
+      font-size: 0.68rem;
+      font-weight: 650;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .product-info__item dd {
+      margin: 0.2rem 0 0;
+      font-size: 0.98rem;
+      font-weight: 650;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    /* —— Health score —— */
+    .score-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 180px;
+      background: linear-gradient(165deg, var(--accent-soft) 0%, var(--surface) 72%);
+      border-color: var(--accent-border);
+    }
+
+    .score-card__value {
+      margin: 0.15rem 0 0;
+      font-size: clamp(3.2rem, 9vw, 4.6rem);
+      font-weight: 750;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .score-card__caption {
+      margin: 0.55rem 0 0;
+      font-size: 0.88rem;
+      font-weight: 650;
+      color: var(--muted);
+    }
+
+    .score-card__hint {
+      margin: 0.15rem 0 0;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* —— Content sections —— */
+    .section {
+      margin-top: 1.15rem;
+    }
+
+    .section--summary {
+      border-left: 4px solid var(--accent);
+      background: linear-gradient(90deg, var(--accent-soft) 0%, var(--surface) 28%);
+    }
+
+    .section--strengths {
+      border-left: 4px solid var(--success);
+    }
+
+    .section--weaknesses {
+      border-left: 4px solid var(--warning);
+    }
+
+    .section--recommendations {
+      border-left: 4px solid var(--accent);
+    }
+
+    .section--risks {
+      border-left: 4px solid var(--danger);
+    }
+
+    .section--actions {
+      border-left: 4px solid #111827;
+      background: linear-gradient(180deg, #fafafa 0%, var(--surface) 100%);
+    }
+
+    .section--priority {
+      border-left: 4px solid var(--accent);
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 100%);
+    }
+
+    .section__content {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .section__content ul,
+    .section__content ol {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .section__content li {
+      padding-left: 0.15rem;
+    }
+
+    .section__content li + li {
+      margin-top: 0.45rem;
+    }
+
+    .section__content p {
+      margin: 0;
+    }
+
+    .section__content p + p {
+      margin-top: 0.75rem;
+    }
+
+    /* —— Footer —— */
+    .report-footer {
+      margin-top: 2.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--footer);
+    }
+
+    .report-footer p {
+      margin: 0;
+    }
+
+    /* —— Print / PDF —— */
+    @media print {
+      :root {
+        --bg: #ffffff;
+        --shadow: none;
+      }
+
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11.5pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .report {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .report-header {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .hero {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .section--summary,
+      .section--actions {
+        break-before: auto;
+        page-break-before: auto;
+      }
+
+      .report-footer {
+        break-before: avoid;
+        page-break-before: avoid;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+    }
+
+    @page {
+      margin: 14mm 12mm;
+    }
+  </style>
+</head>
+<body>
+  <article class="report">
+
+    <!-- 1. Report header -->
+    <header class="report-header">
+      <p class="report-header__eyebrow">Amazon Product Intelligence</p>
+      <h1 class="report-header__title">Executive Report</h1>
+      <p class="report-header__meta">Generated {{generated_at}}</p>
+    </header>
+
+    <div class="hero">
+
+      <!-- 2. Product information -->
+      <section class="card product-info" aria-labelledby="product-info-heading">
+        <h2 id="product-info-heading" class="card__label">Product Information</h2>
+        <p class="product-info__name">{{product_name}}</p>
+        <dl class="product-info__grid">
+          <div class="product-info__item">
+            <dt>Brand</dt>
+            <dd>{{brand}}</dd>
+          </div>
+          <div class="product-info__item">
+            <dt>ASIN</dt>
+            <dd>{{asin}}</dd>
+          </div>
+          <div class="product-info__item">
+            <dt>Price</dt>
+            <dd>{{price}}</dd>
+          </div>
+          <div class="product-info__item">
+            <dt>Rating</dt>
+            <dd>{{rating}}</dd>
+          </div>
+          <div class="product-info__item">
+            <dt>Reviews</dt>
+            <dd>{{review_count}}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- 3. Large product health score -->
+      <section class="card score-card" aria-labelledby="score-heading">
+        <h2 id="score-heading" class="card__label">Product Health Score</h2>
+        <p class="score-card__value">{{score}}</p>
+        <p class="score-card__caption">Overall Score</p>
+        <p class="score-card__hint">Out of 100</p>
+      </section>
+
+    </div>
+
+    <!-- 4. Executive summary -->
+    <section class="card section section--summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading" class="card__title">Executive Summary</h2>
+      <div class="section__content">{{executive_summary}}</div>
+    </section>
+
+    <!-- Top 3 priority actions from existing analysis -->
+    <section class="card section section--priority" aria-labelledby="top-actions-heading">
+      <h2 id="top-actions-heading" class="card__title">Öncelikli 3 Aksiyon</h2>
+      <div class="section__content">{{top_actions}}</div>
+    </section>
+
+    <!-- 5. Strengths -->
+    <section class="card section section--strengths" aria-labelledby="strengths-heading">
+      <h2 id="strengths-heading" class="card__title">Strengths</h2>
+      <div class="section__content">{{strengths}}</div>
+    </section>
+
+    <!-- 6. Weaknesses -->
+    <section class="card section section--weaknesses" aria-labelledby="weaknesses-heading">
+      <h2 id="weaknesses-heading" class="card__title">Weaknesses</h2>
+      <div class="section__content">{{weaknesses}}</div>
+    </section>
+
+    <!-- 7. Recommendations -->
+    <section class="card section section--recommendations" aria-labelledby="recommendations-heading">
+      <h2 id="recommendations-heading" class="card__title">Recommendations</h2>
+      <div class="section__content">{{recommendations}}</div>
+    </section>
+
+    <!-- 8. Risks -->
+    <section class="card section section--risks" aria-labelledby="risks-heading">
+      <h2 id="risks-heading" class="card__title">Risks</h2>
+      <div class="section__content">{{risks}}</div>
+    </section>
+
+    <!-- 9. Top actions -->
+    <section class="card section section--actions" aria-labelledby="actions-heading">
+      <h2 id="actions-heading" class="card__title">Top Actions</h2>
+      <div class="section__content">{{actions}}</div>
+    </section>
+
+    <!-- 10. Footer -->
+    <footer class="report-footer">
+      <p>Amazon Product Intelligence Report &middot; Confidential &middot; {{generated_at}}</p>
+    </footer>
+
+  </article>
+</body>
+</html>

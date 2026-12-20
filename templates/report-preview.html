@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Intelligence Report — Sample Premium Leather Insoles</title>
+  <style>
+    :root {
+      --color-bg: #f4f6f8;
+      --color-surface: #ffffff;
+      --color-border: #e2e8f0;
+      --color-text: #1a202c;
+      --color-text-muted: #64748b;
+      --color-accent: #2563eb;
+      --color-accent-soft: #eff6ff;
+      --color-success: #059669;
+      --color-success-soft: #ecfdf5;
+      --color-warning: #d97706;
+      --color-warning-soft: #fffbeb;
+      --color-danger: #dc2626;
+      --color-danger-soft: #fef2f2;
+      --color-footer: #94a3b8;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.04);
+      --max-width: 960px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--color-text);
+      background: var(--color-bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .report {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    /* Header */
+    .report-header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .report-header__eyebrow {
+      margin: 0 0 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+    }
+
+    .report-header__title {
+      margin: 0;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .report-header__meta {
+      margin: 0.75rem 0 0;
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+
+    /* Layout */
+    .report-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .report-grid--hero {
+        grid-template-columns: 1fr auto;
+        align-items: stretch;
+      }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+    }
+
+    .card__label {
+      margin: 0 0 0.75rem;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    .card__title {
+      margin: 0 0 1rem;
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+
+    /* Product info */
+    .product-info__name {
+      margin: 0 0 1rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .product-info__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem 1.5rem;
+    }
+
+    @media (min-width: 480px) {
+      .product-info__grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .product-info__item dt {
+      margin: 0;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    .product-info__item dd {
+      margin: 0.25rem 0 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* Health score */
+    .score-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-width: 180px;
+      background: linear-gradient(160deg, var(--color-accent-soft) 0%, var(--color-surface) 100%);
+      border-color: #bfdbfe;
+    }
+
+    .score-card__value {
+      margin: 0;
+      font-size: clamp(3rem, 10vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--color-accent);
+    }
+
+    .score-card__label {
+      margin: 0.5rem 0 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+
+    .score-card__hint {
+      margin: 0.25rem 0 0;
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 1.25rem;
+    }
+
+    .section--summary {
+      border-left: 4px solid var(--color-accent);
+    }
+
+    .section--strengths {
+      border-left: 4px solid var(--color-success);
+    }
+
+    .section--weaknesses {
+      border-left: 4px solid var(--color-warning);
+    }
+
+    .section--recommendations {
+      border-left: 4px solid var(--color-accent);
+    }
+
+    .section--risks {
+      border-left: 4px solid var(--color-danger);
+    }
+
+    .section--actions {
+      border-left: 4px solid var(--color-text);
+      background: linear-gradient(180deg, #fafafa 0%, var(--color-surface) 100%);
+    }
+
+    .section__content {
+      margin: 0;
+      color: var(--color-text);
+    }
+
+    .section__content ul,
+    .section__content ol {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    .section__content li + li {
+      margin-top: 0.375rem;
+    }
+
+    .section__content p + p {
+      margin-top: 0.75rem;
+    }
+
+    /* Footer */
+    .report-footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--color-border);
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--color-footer);
+    }
+
+    .report-footer p {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <article class="report">
+
+    <header class="report-header">
+      <p class="report-header__eyebrow">Amazon Product Intelligence</p>
+      <h1 class="report-header__title">Executive Report</h1>
+      <p class="report-header__meta">Generated July 20, 2026 at 2:45 AM UTC+3</p>
+    </header>
+
+    <div class="report-grid report-grid--hero">
+
+      <section class="card product-info" aria-labelledby="product-info-heading">
+        <h2 id="product-info-heading" class="card__label">Product Information</h2>
+        <p class="product-info__name">Sample Premium Leather Insoles for Men &amp; Women — Breathable, Odor-Resistant, Trim-to-Fit</p>
+        <dl class="product-info__grid">
+          <div class="product-info__item">
+            <dt>ASIN</dt>
+            <dd>B0SAMPLE01</dd>
+          </div>
+          <div class="product-info__item">
+            <dt>Price</dt>
+            <dd>$24.99</dd>
+          </div>
+          <div class="product-info__item">
+            <dt>Rating</dt>
+            <dd>4.4 / 5</dd>
+          </div>
+          <div class="product-info__item">
+            <dt>Reviews</dt>
+            <dd>1,284</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="card score-card" aria-labelledby="score-heading">
+        <h2 id="score-heading" class="card__label">Product Health Score</h2>
+        <p class="score-card__value">82</p>
+        <p class="score-card__label">Overall Score</p>
+        <p class="score-card__hint">Out of 100</p>
+      </section>
+
+    </div>
+
+    <section class="card section section--summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading" class="card__title">Executive Summary</h2>
+      <div class="section__content">
+        <p>This leather insole listing holds a strong position in the mid-tier comfort category on Amazon. Customer feedback consistently highlights genuine leather quality, noticeable odor reduction, and improved daily comfort in dress shoes and boots. The product earns a health score of 82, reflecting solid ratings, steady review velocity, and clear value at the $24.99 price point.</p>
+        <p>Primary friction points center on sizing accuracy, break-in period, and inconsistent thickness across batches. Addressing listing clarity and post-purchase guidance would likely convert hesitant buyers and reduce negative reviews tied to fit expectations rather than product quality.</p>
+      </div>
+    </section>
+
+    <section class="card section section--priority" aria-labelledby="top-actions-heading">
+      <h2 id="top-actions-heading" class="card__title">Öncelikli 3 Aksiyon</h2>
+      <div class="section__content">
+        <ol>
+          <li>Publish an updated sizing guide on the listing within the next 7 days to reduce fit-related returns</li>
+          <li>Update bullet points and A+ content to set break-in expectations and recommended wear schedule</li>
+          <li>Monitor weekly review sentiment for "too thick" and "wrong size" keywords and respond within 48 hours</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="card section section--strengths" aria-labelledby="strengths-heading">
+      <h2 id="strengths-heading" class="card__title">Strengths</h2>
+      <div class="section__content">
+        <ul>
+          <li>Authentic leather construction praised for durability and a premium feel underfoot</li>
+          <li>Strong odor-control performance — frequently cited as a key reason for repeat purchases</li>
+          <li>Trim-to-fit design works across multiple shoe types, from oxfords to work boots</li>
+          <li>Competitive 4.4-star rating with over 1,200 reviews, signaling established social proof</li>
+          <li>Attractive price-to-quality ratio compared with branded orthotic alternatives above $40</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card section section--weaknesses" aria-labelledby="weaknesses-heading">
+      <h2 id="weaknesses-heading" class="card__title">Weaknesses</h2>
+      <div class="section__content">
+        <ul>
+          <li>Sizing guidance on the listing is ambiguous — buyers often order the wrong size on first purchase</li>
+          <li>Initial stiffness requires a 3–5 day break-in period that is not clearly communicated upfront</li>
+          <li>Minimal arch support limits appeal for customers seeking orthotic-level correction</li>
+          <li>Some reviewers report slight thickness variation between pairs, affecting fit in narrow shoes</li>
+          <li>Product images do not show the leather grain or edge finishing in enough detail</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card section section--recommendations" aria-labelledby="recommendations-heading">
+      <h2 id="recommendations-heading" class="card__title">Recommendations</h2>
+      <div class="section__content">
+        <ul>
+          <li>Add a sizing chart with shoe-size-to-insole-length mapping and a printable foot-tracing guide</li>
+          <li>Update bullet points and A+ content to set break-in expectations and recommended wear schedule</li>
+          <li>Introduce a "Low-Profile" variant for narrow dress shoes to capture fit-sensitive segments</li>
+          <li>Refresh main and secondary images with close-ups of leather texture, thickness, and trim lines</li>
+          <li>Launch a post-purchase email sequence covering trimming instructions and care tips for leather longevity</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card section section--risks" aria-labelledby="risks-heading">
+      <h2 id="risks-heading" class="card__title">Risks</h2>
+      <div class="section__content">
+        <ul>
+          <li>Low-cost generic leather insole competitors undercutting on price with aggressive sponsored ads</li>
+          <li>Accumulation of 1–2 star reviews driven by sizing mistakes rather than product defects</li>
+          <li>Seasonal demand dips in summer months when leather insoles are perceived as less breathable</li>
+          <li>Potential supply inconsistency if leather sourcing quality varies between production batches</li>
+          <li>Amazon policy changes around health and comfort claims could require listing copy revisions</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card section section--actions" aria-labelledby="actions-heading">
+      <h2 id="actions-heading" class="card__title">Top Actions</h2>
+      <div class="section__content">
+        <ol>
+          <li>Publish an updated sizing guide on the listing within the next 7 days to reduce fit-related returns</li>
+          <li>Request a Vine or top-reviewer refresh focused on break-in timeline and trim-to-fit workflow</li>
+          <li>Monitor weekly review sentiment for "too thick" and "wrong size" keywords and respond within 48 hours</li>
+          <li>Run a 30-day Sponsored Products test on "leather insoles" and "odor control insoles" keywords</li>
+          <li>Schedule a Q4 inventory review to align stock levels with winter boot season demand uplift</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer class="report-footer">
+      <p>Amazon Product Intelligence Report &middot; July 20, 2026 at 2:45 AM UTC+3</p>
+    </footer>
+
+  </article>
+</body>
+</html>

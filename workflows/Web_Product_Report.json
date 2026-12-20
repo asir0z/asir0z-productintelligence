@@ -1,0 +1,209 @@
+{
+  "name": "Web Product Report",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "reports/generate",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8d6fcf15-21c4-5540-af53-bf3511b8fac3",
+      "name": "Web Report Webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "const root = $input.first().json;\nconst body =\n  root.body && typeof root.body === \"object\" && !Array.isArray(root.body)\n    ? root.body\n    : root;\n\nconst marketplace = String(body.marketplace ?? \"amazon\").trim().toLowerCase();\nconst productUrl = String(body.product_url ?? body.amazon_url ?? \"\").trim();\nlet productId = String(body.product_id ?? body.asin ?? \"\").trim().toUpperCase();\nconst brandContext = String(body.brand_context ?? \"\").trim();\n\nif (marketplace !== \"amazon\") {\n  return [\n    {\n      json: {\n        valid_request: false,\n        error: \"Only amazon marketplace is supported in MVP.\",\n      },\n    },\n  ];\n}\n\nlet amazonUrl = productUrl || null;\nlet asin = productId || null;\n\nif (amazonUrl && !asin) {\n  const match = amazonUrl.match(\n    /\\/(?:dp|gp\\/product|product)\\/([A-Z0-9]{10})/i\n  );\n  asin = match?.[1]?.toUpperCase() ?? null;\n}\n\nif (!amazonUrl && asin) {\n  amazonUrl = `https://www.amazon.com/dp/${asin}`;\n}\n\nconst valid = Boolean(amazonUrl && asin);\n\nreturn [\n  {\n    json: {\n      valid_request: valid,\n      marketplace,\n      amazon_url: amazonUrl,\n      asin,\n      brand_context: brandContext,\n      error: valid\n        ? null\n        : \"product_url (or amazon_url) and product_id (or asin) are required.\",\n    },\n  },\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "50cabf9f-900e-57b0-92e0-de993c3dd474",
+      "name": "Normalize Request"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "f3c0h5g4-1d6f-6c3e-0g9h-4f8d7e6c5g4h",
+                    "leftValue": "={{ $json.valid_request }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "valid"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "864a2c0b-636e-5b00-b1fc-e02c6f0abb4e",
+      "name": "Route Request"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { success: false, error: $json.error ?? 'Invalid request.' } }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        672,
+        160
+      ],
+      "id": "5d662d8b-1152-5a35-820b-b5c1ff3db377",
+      "name": "Respond Invalid Request"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "SET_LOCAL_WORKFLOW_ID",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        672,
+        -16
+      ],
+      "id": "d6c7fc88-78f3-5164-8901-7cb3ac0ca05e",
+      "name": "Run Product Intelligence"
+    },
+    {
+      "parameters": {
+        "respondWith": "binary",
+        "responseDataSource": "set",
+        "inputFieldName": "data",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Disposition",
+                "value": "={{ 'attachment; filename=\"' + ($json.file_name ?? 'product-intelligence-report.pdf') + '\"' }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        896,
+        -16
+      ],
+      "id": "7a5b9e5b-e699-52de-8617-c25d54d0ef92",
+      "name": "Respond PDF"
+    }
+  ],
+  "connections": {
+    "Web Report Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Request": {
+      "main": [
+        [
+          {
+            "node": "Route Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Request": {
+      "main": [
+        [
+          {
+            "node": "Run Product Intelligence",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Invalid Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Product Intelligence": {
+      "main": [
+        [
+          {
+            "node": "Respond PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "active": false,
+  "id": "bd5ecba47c885674"
+}

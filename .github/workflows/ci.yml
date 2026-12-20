@@ -1,0 +1,108 @@
+# Baseline verification for Product Intelligence (core + web).
+# Offline by design: no secrets are referenced, provider acquisition is
+# disabled via env, and every test uses fixtures / injected fetch.
+# See docs/CI.md.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CI: "true"
+  NEXT_TELEMETRY_DISABLED: "1"
+  # Never start a billable Apify run; never call an LLM provider.
+  PI_CORE_ALLOW_NEW_APIFY_RUN: "false"
+  PI_INTELLIGENCE_PROVIDER: "null"
+
+jobs:
+  core:
+    name: core (node --test)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: core
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: "24"
+          # core/ has no dependencies and no lockfile; nothing to install or cache.
+          package-manager-cache: false
+      - run: node --version
+      - name: Test
+        run: node --test
+
+  # pi-core's production image is node:22-alpine (core/Dockerfile); CI's
+  # required jobs run Node 24. This keeps core honest on the runtime it
+  # actually ships on. Not a required check.
+  core-node22:
+    name: core (node 22 compat)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: core
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - run: node --version
+      - name: Test
+        run: node --test
+
+  web:
+    name: web (tests, typecheck, build)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: UI tests
+        # apps/web/test/ does not exist on every branch yet; run it when present.
+        run: |
+          if [ -d test ]; then
+            node --test "test/**/*.test.mjs"
+          else
+            echo "::notice::apps/web/test not present on this ref; skipping web UI tests"
+          fi
+      - name: Unit tests (auth, routes, deployment config)
+        run: npm test
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Build
+        run: npx --no-install next build --webpack
+      # Production server (.next/standalone) with a temp auth DB, Core on a
+      # closed port, and the offline synthetic demo report. No credentials.
+      - name: Auth + public demo e2e
+        run: |
+          npm run demo:build
+          npm run test:e2e

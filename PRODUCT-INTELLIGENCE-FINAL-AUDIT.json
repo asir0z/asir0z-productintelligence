@@ -1,0 +1,170 @@
+{
+  "status": "COMPLETE",
+  "readiness_verdict": "READY_WITH_KNOWN_LIMITATIONS",
+  "repository": "portfolio-productintelligence",
+  "branch": "core/metric-history-series",
+  "head_before": "0e11b6d43df401d27bfbcb91969cc35e5da8b6eb",
+  "head_after": "4a77074",
+  "head_after_note": "Branch tip is one further commit ahead of 4a77074 containing ONLY this line's correction to PRODUCT-INTELLIGENCE-FINAL-AUDIT.json (a file cannot contain its own commit hash). All substantive mission work is at or before 4a77074. See `git log core/metric-history-series` for the exact tip.",
+  "remote_head": "0e11b6d43df401d27bfbcb91969cc35e5da8b6eb",
+  "dirty_before": false,
+  "dirty_after": false,
+  "note_on_dirty": "Working tree carried only untracked mission-input files (.claude-yolo/, MISSION.md) before and after; all mission-produced changes are committed on the feature branch.",
+  "architecture_summary": {
+    "active_surface": "core/ — plain Node.js ESM, zero npm dependencies, Node >=22.5, built-in node:sqlite / node:test / fetch. Canonical application layer, NOT the production runtime.",
+    "production_runtime": "workflows/*.json (n8n) + templates/*.html + Gotenberg + Telegram, deployed by portfolio-stack at n8n.example.invalid. Not touched this mission.",
+    "core_flow": "input (ASIN|URL) -> identify (offline) -> acquire (fixture | opt-in Apify, never auto-bills) -> normalize (raw payload -> Evidence rows w/ provenance, missing fields stay absent) -> persist snapshot/evidence/sync_run (SQLite) -> deterministic analyze (9 Metrics) -> persist analysis + findings -> changeSince diff vs previous analysis -> intelligence synthesis (null provider; no AI wired in) -> build canonical medium-independent ReportModel -> persist report. NEW: metric history recomputed on demand across all analyses.",
+    "domain_entities": ["Tenant", "Store", "ChannelAccount", "Listing", "CanonicalProduct", "Snapshot", "Evidence", "Review", "Metric", "Finding", "AnalysisResult", "IntelligenceInsight", "ReportModel"],
+    "boundaries": {
+      "acquisition": "core/ connectors (Amazon; contract is marketplace-generic)",
+      "persistence": "core/ SQLite via persistence/repository.js (all SQL lives here)",
+      "normalization": "core/ amazon-normalizer.js (raw payload -> Evidence)",
+      "derived_intelligence": "core/ analysis/* (deterministic) + intelligence/* contract (no provider)",
+      "presentation": "core/src/cli.js now; n8n/Gotenberg/Telegram in production; apps/web frozen",
+      "not_owned_by_pi": ["AI reasoning/ontology (Researchhub)", "device/action execution (clientapp)", "personal daily state (Runtime)", "wearable/fitness (Project Pulse)", "operator environment (assistantapp)", "production runtime/recovery (Example Stack)"]
+    }
+  },
+  "ecosystem_dependencies": {
+    "direct_dependency_or_contract_source": [],
+    "relevant_context": [
+      {"repo": "portfolio-clientapp", "relationship": "clientapp/providers/product_intelligence_provider.py is READ-ONLY operational observability of PI's production n8n+Gotenberg stack (containers up? last pipeline execution status? execution trends). Never reads n8n execution payloads, never calls Apify, never consumes PI domain output. Imposes NO API contract on core/."},
+      {"repo": "portfolio-researchhub", "relationship": "No Product Intelligence <-> Researchhub contract exists (only unrelated study/ mentions). Domain spec §24 requires PI not to depend on Researchhub."},
+      {"repo": "portfolio-stack", "relationship": "Owns PI production deployment (n8n 1.123.66 + Gotenberg 8-chromium, cutover complete 2026-07-22). Runbooks only; not a code dependency of core/."},
+      {"repo": "portfolio-assistantapp", "relationship": "Future 'so status productintelligence' health passthrough idea; nothing built against core/."}
+    ],
+    "unrelated": ["portfolio-runtime", "portfolio-trackerapp", "portfolio-native", "portfolio-web", "portfolio-apple", "portfolio-controlplane", "portfolio-researchhub-mobile-api", "portfolio-communityapp", "portfolio-embedded-client", "portfolio-pentest", "portfolio-clientapp-windows"]
+  },
+  "dependency_changes": [
+    {
+      "package_set": "apps/web",
+      "change": "next 16.2.10 -> 16.3.3 (minor, current 'latest') + eslint-config-next 16.2.10 -> 16.3.3 + non-force `npm audit fix`",
+      "reason": "npm audit reported 6 high-severity transitive advisories (postcss, sharp, nanoid, js-yaml)",
+      "result": "0 vulnerabilities; tsc --noEmit / eslint / next build all still green",
+      "risk": "low — minor version bump on a frozen app, fully validated by the existing gates, versions kept exact-pinned",
+      "commit": "1325f07"
+    },
+    {
+      "package_set": "core",
+      "change": "none",
+      "reason": "core/ has zero npm dependencies; nothing to update or audit"
+    }
+  ],
+  "cleanup_changes": [
+    {"item": ".claude-yolo/, MISSION.md (untracked)", "classification": "KEEP", "action": "left untracked — mission input/workspace files, not committed to main"},
+    {"item": "data/product-intelligence.db", "classification": "KEEP", "action": "never touched; read-only PRAGMA integrity_check = ok, foreign_key_check clean"},
+    {"item": "tracked generated artifacts / stale build dirs / .DS_Store / backups / secret files / duplicate fixtures / dead code", "classification": "NONE FOUND", "action": "nothing removed"}
+  ],
+  "database_checks": {
+    "engine": "SQLite via node:sqlite DatabaseSync",
+    "schema_source_of_truth": "core/src/persistence/migrations/NNN_*.sql, tracked in schema_migrations, each DDL IF NOT EXISTS, each migration in BEGIN/COMMIT with ROLLBACK on failure",
+    "migrations": ["001_initial.sql", "002_analysis_reports.sql (additive; alters no existing table)"],
+    "disposable_db_validation": "PASS — fresh initDb(tmp) -> schema_version 2, both migrations recorded; reopen idempotent (no re-apply); temp DB deleted. Real data DB never used.",
+    "real_db_integrity": "PASS — PRAGMA integrity_check = ok, PRAGMA foreign_key_check clean; 1 listing, 70 snapshots, 48 analyses, 48 reports",
+    "indexes": "present on every FK / hot lookup path",
+    "foreign_keys": "PRAGMA foreign_keys = ON at every open; declared on all child tables",
+    "uniqueness": "listings(channel_account_id, external_id); reviews(listing_id, external_review_id); link-table PKs",
+    "repository_abstraction": "all SQL inside persistence/repository.js",
+    "test_isolation": "whole core/ suite runs against :memory: or per-test temp files; NEW PI_DB_PATH env var lets the CLI target a disposable DB",
+    "schema_change_this_mission": false
+  },
+  "connector_checks": {
+    "amazon": {
+      "modes": ["fixture-source.js (offline canned payload)", "apify-source.js (live, opt-in)"],
+      "live_cost_safety": "reuses an existing completed run's dataset only; refuses to start a new billable run unless options.allowNewRun is explicitly passed; CLI never exposes allowNewRun; APIFY_TOKEN env-only, never logged/hardcoded/in-URL-in-errors",
+      "pagination": "single product payload per acquisition (items[0]); actor input caps maxReviews (default 5)",
+      "retries_rate_limiting": "HTTP status -> typed ConnectorError (RATE_LIMITED 429, AUTH_REQUIRED 401/403, ACQUISITION_FAILED, PAYLOAD_INVALID); AbortSignal.timeout(60s); no automatic retry loop (caller decides)",
+      "failures": "sync_runs row running -> completed/failed; error message persisted, error rethrown",
+      "provenance": "every Evidence row carries source_type/source_method/source_reference; Snapshot preserves raw_payload verbatim",
+      "source_ids": "ASIN via amazon-input.js (bare ASIN or URL, 20 marketplaces mapped, unknown host -> marketplace UNKNOWN, never guessed)",
+      "duplicate_handling": "upsertListing idempotent on (channel_account_id, external_id) — re-acquire updates listing in place + new Snapshot, never a duplicate listing",
+      "timestamps": "captured_at on snapshot + every evidence row, ISO-8601",
+      "normalization": "price/list_price normalized only as unambiguous {amount,currency}; rating/review_count never coerced from ''/N/A/null to 0; aiReviewsSummary -> single provider_review_summary evidence row, never Review rows (source is SUMMARY_ONLY)",
+      "raw_payload_policy": "full raw payload on snapshots.raw_payload; normalization separate so original is never lost",
+      "test_coverage": "amazon-connector, amazon-sqlite-integration, apify-source (mocked HTTP, offline), inspect-amazon-product; fixtures raw-product{,-sparse,-second-capture}.json",
+      "live_validation_status": "BLOCKED_BY_DESIGN — no APIFY_TOKEN in environment, n8n credential store not readable; intended zero-cost posture; not a blocker"
+    }
+  },
+  "validation_before": {
+    "core_npm_test": "PASS 114/114 (0 fail, 0 skip)",
+    "core_lint": "SKIP (none configured)",
+    "core_typecheck": "SKIP (plain JS)",
+    "core_frozen_deps": "SKIP (zero dependencies)",
+    "core_migration_validation": "PASS (disposable DB)",
+    "connector_fixture_tests": "PASS (offline, part of npm test)",
+    "web_typecheck": "PASS",
+    "web_lint": "PASS",
+    "web_build": "PASS (4/4 static pages)",
+    "web_audit": "FAIL_BEFORE_FIX — 6 high severity vulnerabilities",
+    "git_diff_check": "PASS",
+    "docker_build": "SKIP (docker-compose.yml is the production n8n+Gotenberg image stack, nothing built here; owned by Example Stack)",
+    "cli_smoke": "PASS"
+  },
+  "validation_after": {
+    "core_npm_test": "PASS 137/137 (0 fail, 0 skip)",
+    "core_lint": "SKIP (none configured)",
+    "core_typecheck": "SKIP (plain JS)",
+    "core_frozen_deps": "SKIP (zero dependencies)",
+    "core_migration_validation": "PASS (disposable DB; no schema change this mission)",
+    "connector_fixture_tests": "PASS (offline)",
+    "web_typecheck": "PASS",
+    "web_lint": "PASS",
+    "web_build": "PASS (4/4 static pages)",
+    "web_audit": "PASS — 0 vulnerabilities",
+    "git_diff_check": "PASS",
+    "docker_build": "SKIP (see validation_before)",
+    "cli_smoke": "PASS (inspect-amazon, report-amazon, NEW history-amazon)"
+  },
+  "selected_development_slice": {
+    "name": "deterministic metric history across all of a listing's analyses (metric-history-v1)",
+    "category": "price movement / history + review/pricing signals (deterministic, offline)",
+    "rationale": "analysis-diff.js only compares the latest two analyses; the dev DB already holds 48 analyses of one listing with no way to see the trajectory. Domain spec §12/§15: historical deltas + basic trend detection are explicitly deterministic-first. Reuses the existing NUMERIC_TRACKS contract, getAnalysesByListing, and analyses table — no schema change, no dependency, no Researchhub/clientapp surface. Tightly scoped for one session. Has a version, defined inputs, documented trend rules, and 23 tests.",
+    "explicitly_not": "not an Amazon scraper change, not generic AI chat, not duplicate Researchhub/clientapp, not a generic dashboard"
+  },
+  "development_changes": [
+    {"file": "core/src/analysis/metric-history.js", "type": "added", "summary": "buildMetricHistory({analyses}) -> metric-history-v1: per-numeric-metric ordered point series + first/last/min/max + net change (abs + pct where meaningful) + trend (increasing/decreasing/flat/fluctuating/insufficient_data) + AVAILABLE<->UNAVAILABLE transitions; change-only timelines for seller name and consistency flag; source_freshness never tracked; <2 AVAILABLE points => insufficient_data; returns null for <2 analyses"},
+    {"file": "core/src/application/analyze-product.js", "type": "modified", "summary": "+15 lines: returns metricHistory computed from getAnalysesByListing(...).slice().reverse() (chronological insertion order); NOT persisted onto ReportModel (cross-analysis derived, recomputed on demand); null until >=2 analyses"},
+    {"file": "core/src/cli.js", "type": "modified", "summary": "+~85 lines: new read-only `history-amazon <asin/url> [--json]` command (no token, no --fixture, no network); `report-amazon` text output gains a one-line History: summary (--json unchanged); PI_DB_PATH env var overrides the default SQLite path; usage string lists all three commands"},
+    {"file": "core/test/metric-history.test.js", "type": "added", "summary": "17 offline tests incl. integration through the real analyzeAmazonProduct pipeline with the 3 committed fixtures"},
+    {"file": "core/test/cli-history-amazon.test.js", "type": "added", "summary": "6 offline CLI tests, each isolated via PI_DB_PATH (shared dev DB never touched)"},
+    {"file": "core/README.md", "type": "modified", "summary": "new 'Metric history' section + layout update + PI_DB_PATH note"},
+    {"file": "CHANGELOG.md", "type": "modified", "summary": "Unreleased / Core Convergence entry"},
+    {"file": "apps/web/package.json + package-lock.json", "type": "modified", "summary": "Phase A security bump (separate commit 1325f07)"},
+    {"file": "PRODUCT-INTELLIGENCE-READINESS-AUDIT.md / -DEVELOPMENT-AUDIT.md / -NEXT-STEPS.md / -FINAL-AUDIT.json", "type": "added", "summary": "mission audit deliverables"}
+  ],
+  "tests_before": {"core": "114 pass / 0 fail", "web": "no test suite (typecheck+lint+build gates only)"},
+  "tests_after": {"core": "137 pass / 0 fail (+23)", "web": "no test suite; typecheck+lint+build+audit all green"},
+  "warnings": [
+    "apps/web is frozen (domain spec §19) — rendered mock data only, not wired to core/. The next 16.3.3 bump keeps it building and vuln-free; no further web work in scope.",
+    "Live Apify acquisition remains unvalidated — blocked by design (no token, zero-cost mandate).",
+    "No Product Intelligence <-> Researchhub contract exists in the ecosystem; the domain spec forbids depending on one. Phase B delivered deterministic, non-AI value. No contract proposal doc was written because PI is specified to remain independently useful without Researchhub — a contract is a future opt-in, not a current blocker.",
+    "history-amazon / report-amazon / inspect-amazon read the shared dev DB (data/product-intelligence.db) when PI_DB_PATH is unset — this is pre-existing behaviour (why the dev DB accumulated 48 analyses). PI_DB_PATH is the new escape hatch; retrofitting the existing cli-report-amazon.test.js to use it was left out of scope as an unrelated change (queued in NEXT-STEPS #4).",
+    "core/ has no linter / typechecker / CI (.github/workflows/ is empty) — acceptable for a zero-dep plain-JS package with an exhaustive node:test suite; queued in NEXT-STEPS #5.",
+    "Root .gitignore does not list apps/web/tsconfig.tsbuildinfo (the nested apps/web/.gitignore does — cosmetic only)."
+  ],
+  "commits": [
+    {"hash": "1325f07", "subject": "chore(web): security bump next 16.2.10 -> 16.3.3 (6 high vulns -> 0)"},
+    {"hash": "e72d41e", "subject": "feat(core): deterministic metric history across all of a listing's analyses"},
+    {"hash": "ded25f4", "subject": "docs: Phase A readiness + Phase B development audit deliverables"}
+  ],
+  "pushed": true,
+  "pr": {
+    "number": 4,
+    "url": "https://example.invalid/portfolio/portfolio-productintelligence/pull/4",
+    "base": "main",
+    "head": "core/metric-history-series",
+    "merged": false,
+    "note": "opened for review; NOT merged per mission constraint"
+  },
+  "blocked_contracts": [
+    {"name": "Researchhub <-> Product Intelligence intelligence/reasoning contract", "status": "ABSENT", "action": "none required — domain spec §24 forbids a hard dependency; PI stays independently useful. Revisit only behind an explicit canonical proposal reviewed by both repos.", "proposal_written": false},
+    {"name": "clientapp <-> Product Intelligence contract", "status": "NOT_NEEDED", "action": "clientapp only observes PI's production infra health read-only; it imposes no contract on core/ and core/ needs nothing from it.", "proposal_written": false}
+  ],
+  "remaining_gaps": [
+    "Rating-distribution evidence (starsBreakdown) is captured by the actor but not normalized — review-quality intelligence is thin (count + mean only). RECOMMENDED NEXT MISSION.",
+    "metricHistory is recomputed on demand and not exposed to any production consumer (Telegram/n8n/PDF) yet.",
+    "No deterministic anomaly-flag layer on top of metric-history (all-time-low price, sudden review spike, rating drop).",
+    "Only Amazon exercises the marketplace-connector contract; no second connector to prove the abstraction.",
+    "n8n -> core cutover mapped but not wired (deliberate later phase)."
+  ],
+  "next_mission": "Rating-distribution normalization + a deterministic rating_polarization Metric: map starsBreakdown / answeredQuestions into a rating_distribution evidence type and a polarization metric (share of 1-2* vs 4-5*, J-shape detection). It is the highest-value deterministic gap (real evidence is discarded today), and any metric added to the shared NUMERIC_TRACKS contract immediately gains changeSince AND metric-history support for free."
+}

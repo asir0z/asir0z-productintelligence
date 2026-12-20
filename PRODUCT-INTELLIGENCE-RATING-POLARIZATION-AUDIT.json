@@ -1,0 +1,63 @@
+{
+  "audit_version": "agent-c-rating-polarization-v1",
+  "date": "2026-08-31",
+  "status": "IMPLEMENTED",
+  "baseline": {
+    "branch": "main",
+    "head": "7a8ebad26708a19700155bfebe9541a93a5bfc88",
+    "origin_divergence_before_work": { "ahead": 0, "behind": 0 },
+    "claude_code_changes": false,
+    "preserved_untracked_evidence": [".claude-yolo/", ".codex-yolo/", "MISSION.md"]
+  },
+  "source": {
+    "starsBreakdown": "object with 1star..5star numeric percentage buckets",
+    "answeredQuestions": "non-negative integer count",
+    "paid_or_live_requests": 0
+  },
+  "normalization": {
+    "schema_version": "rating-distribution-v1",
+    "availability_states": ["AVAILABLE", "EMPTY", "MALFORMED"],
+    "source_units": ["percent", "count"],
+    "unknown_is_zero": false,
+    "explicit_count_drift_supported": true
+  },
+  "metric": {
+    "key": "rating_polarization",
+    "formula": "4 * negativeShare * positiveShare",
+    "range": [0, 1],
+    "shape_classes": ["centered", "broadly_positive", "broadly_negative", "mixed", "polarized", "j_shaped"],
+    "history": "numeric score in metric-history-v1 plus categorical shape timeline",
+    "diff": "score delta plus additive shape-change note",
+    "ai_used": false
+  },
+  "answered_questions": "normalized as evidence only; no speculative derived metric",
+  "validation": {
+    "core_tests": { "status": "PASS", "count": 149, "baseline": 137 },
+    "db_migrations": { "status": "PASS", "applied": ["001_initial.sql", "002_analysis_reports.sql"] },
+    "db_integrity": "PASS",
+    "db_foreign_keys": "PASS",
+    "web_typecheck": "PASS",
+    "web_lint": "PASS",
+    "web_build": "PASS",
+    "web_vulnerabilities": 0,
+    "git_diff_check": "PASS",
+    "secret_pattern_scan": "PASS",
+    "transient_failures": [
+      "Two mission-authored expectations failed during development and were resolved before final validation.",
+      "One combined final-gate command used web-relative paths from core/; all affected gates were rerun successfully from repository root."
+    ]
+  },
+  "changes": {
+    "dependency_changes": false,
+    "schema_changes": false,
+    "major_upgrade": false,
+    "web_ui_changes": false
+  },
+  "git": {
+    "branch": "core/rating-polarization",
+    "commits": ["138b1d6", "0185707"],
+    "pr_url": "https://example.invalid/portfolio/portfolio-productintelligence/pull/5",
+    "merged": false
+  },
+  "next_slice": "Deterministically validate aggregate rating against the normalized distribution-derived mean, preserving rounding uncertainty."
+}

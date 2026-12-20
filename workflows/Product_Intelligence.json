@@ -1,0 +1,348 @@
+{
+  "name": "Product Intelligence",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -496,
+        -112
+      ],
+      "id": "d7793071-2454-5d45-b8e8-b6bd26459ca0",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7b7713df-bc13-442e-a7d9-04ac470ad539",
+              "name": "=amazon_url",
+              "value": "={{ $json.amazon_url ?? \"https://www.amazon.com/dp/B0SAMPLE01\" }}",
+              "type": "string"
+            },
+            {
+              "id": "a3a46622-a016-48c3-b5ed-b13a1d4cde8f",
+              "name": "=asin",
+              "value": "={{ $json.asin ?? 'B0SAMPLE01' }}",
+              "type": "string"
+            },
+            {
+              "id": "12caac45-66d2-4bfb-80ed-6424d923af0e",
+              "name": "=chat_id",
+              "value": "={{ $json.chat_id ?? null }}",
+              "type": "number"
+            },
+            {
+              "id": "009db419-63ee-486a-a09e-0ae64f5c948f",
+              "name": "maxReviews",
+              "value": 20,
+              "type": "number"
+            },
+            {
+              "id": "b8e4c2a1-9f3d-4e7b-a1c2-3d5f6e7a8b9c",
+              "name": "brand_context",
+              "value": "={{ ($json.brand_context ?? '').toString().trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "c4d1e2f3-5a6b-4c7d-8e9f-0a1b2c3d4e5f",
+              "name": "report_locale",
+              "value": "={{ $json.report_locale === 'en' ? 'en' : 'tr' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -272,
+        -112
+      ],
+      "id": "a0184ef7-e9fe-5d21-a93d-fa8c2cb39dd5",
+      "name": "Config"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://gotenberg:3000/forms/chromium/convert/html",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "files",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1504,
+        -112
+      ],
+      "id": "fc5ad97b-0fbd-5a48-a725-d527ab554fdb",
+      "name": "Generate PDF"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first();\n\nconst html = item.json.html;\n\nif (!html) {\n throw new Error(\"HTML bulunamadı.\");\n}\n\nconst binary = await this.helpers.prepareBinaryData(\n  Buffer.from(html, \"utf8\"),\n  \"index.html\",\n  \"text/html\"\n);\n\nreturn [{\n  json: item.json,\n  binary: {\n    data: binary\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1296,
+        -112
+      ],
+      "id": "c4c2a0e0-4f59-5d5f-98a5-12635bc51c53",
+      "name": "Create HTML File"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -496,
+        80
+      ],
+      "id": "ccdea2ac-53f0-595b-8fd6-56b3cae1ab01",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first();\n\nconst core = $(\"PI Core: Acquire & Analyze\").first().json;\nconst config = $(\"Config\").first().json;\n\nif (!item.binary?.data) {\n  throw new Error(\"PDF binary çıktısı bulunamadı.\");\n}\n\n// Transport only: every delivery fact (identity, title, finding counts,\n// grounded recommended actions, intelligence mode) comes from pi-core's\n// canonical deliverySummary and is passed through unchanged. No fallback to\n// the requested ASIN — a missing summary fails the run instead of naming a\n// product pi-core did not report on.\nconst summary = core.deliverySummary;\nconst asin = summary?.identity?.externalId;\nif (!asin) {\n  throw new Error(\"pi-core deliverySummary eksik: ürün kimliği yok.\");\n}\nconst fileName = `Amazon_Product_Intelligence_${asin}.pdf`;\n\nitem.binary.data.fileName = fileName;\nitem.binary.data.fileExtension = \"pdf\";\nitem.binary.data.mimeType = \"application/pdf\";\n\nreturn [\n  {\n    json: {\n      success: true,\n      delivery_summary: summary,\n      chat_id: config.chat_id ?? null,\n      file_name: fileName\n    },\n    binary: {\n      data: item.binary.data\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1712,
+        -112
+      ],
+      "id": "a76daa6d-a689-592e-8cd3-59622cce9ad5",
+      "name": "Finalize PDF"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://pi-core:8890/v1/amazon/report",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ input: $json.amazon_url, maxReviews: Number($json.maxReviews ?? 20), requestId: $execution.id }) }}",
+        "options": {
+          "timeout": 65000,
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -48,
+        -112
+      ],
+      "id": "6e51b3d5-b77b-5579-b2cf-c9b77c3ab3bf",
+      "name": "PI Core: Acquire & Analyze",
+      "notesInFlow": true,
+      "notes": "Calls the canonical core's execution boundary (core/src/server.js, POST /v1/amazon/report) instead of reconstructing Amazon acquisition/normalization logic in this workflow. Replaces the former 'Run Amazon Actor' + 'Get dataset items' nodes (Apify actor call + dataset read) -- see docs/planning/PRODUCT-INTELLIGENCE-V1-PRODUCTION-INTEGRATION.md. Response spreads the raw acquired product fields at top level (legacy Apify dataset-item shape) plus piMeta/metrics/findings/warnings/reportModel. Only piMeta + reportModel are consumed downstream ('PI Core: Render Report', 'Finalize PDF'). NOT YET LIVE: pi-core is not deployed to the production docker network this phase -- see the migration doc for the exact Example Stack step needed before this node can run for real."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://pi-core:8890/v1/amazon/export",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ format: 'html', locale: $('Config').first().json.report_locale === 'en' ? 'en' : 'tr', report: { reportModel: $json.reportModel, metricHistory: $json.metricHistory, ratingTrajectory: $json.ratingTrajectory, satisfactionDrivers: $json.satisfactionDrivers, metricAnomalies: $json.metricAnomalies } }) }}",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "html"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1088,
+        -112
+      ],
+      "id": "3461ba89-6e0a-5ce9-8663-9f0815006c78",
+      "name": "PI Core: Render Report",
+      "notesInFlow": true,
+      "notes": "Renders the report through the canonical core exporter (core/src/server.js, POST /v1/amazon/export -> report-export.js) from what 'PI Core: Acquire & Analyze' returned -- reportModel plus the derived metricHistory, ratingTrajectory, satisfactionDrivers and metricAnomalies (each null until the listing has >= 2 analyses; absent from an older pi-core, in which case JSON.stringify drops it and the body is exactly the former reportModel-only one) -- pure formatting, no re-analysis. Replaces the former hand-duplicated 'Build HTML Report' Code node and the n8n-side LangChain agents (Prepare AI Input / Review Intelligence Engine / Strategy Consultant): AI interpretation now comes only from pi-core's IntelligenceProvider (PI_INTELLIGENCE_PROVIDER), evidence-cited, and no 0-100 score is ever fabricated. Text response lands in json.html for 'Create HTML File'. NOT YET LIVE -- see docs/planning/PRODUCT-INTELLIGENCE-V1-PRODUCTION-INTEGRATION.md."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6a1f0c2e-9b7d-4e3a-8c51-2f4d6e8a0b13",
+              "leftValue": "={{ Boolean($json.deliverySummary?.identity?.externalId) && !$json.error }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        -112
+      ],
+      "id": "7b996180-2517-574b-91d6-4f2de1886d55",
+      "name": "PI Core: Report Ready?"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Transport only: pi-core refused or could not build the report.\n// Pass Core's stable error code through unchanged (never its raw\n// operator-facing message) so the delivery wrapper can tell the user\n// what happened. No product identity is fabricated here: there is no\n// report, only the ASIN the user asked for, labelled as requested.\nconst core = $input.first().json;\nconst config = $(\"Config\").first().json;\n\nreturn [\n  {\n    json: {\n      success: false,\n      error: {\n        code: typeof core.error?.code === \"string\" ? core.error.code : \"UNKNOWN_ERROR\",\n        runId: core.runId ?? null\n      },\n      requested_asin: config.asin ?? null,\n      chat_id: config.chat_id ?? null\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        432,
+        80
+      ],
+      "id": "0306c717-0f93-54eb-9c76-caeba674a13a",
+      "name": "PI Core: Report Failed"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "PI Core: Acquire & Analyze",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create HTML File": {
+      "main": [
+        [
+          {
+            "node": "Generate PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate PDF": {
+      "main": [
+        [
+          {
+            "node": "Finalize PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PI Core: Acquire & Analyze": {
+      "main": [
+        [
+          {
+            "node": "PI Core: Report Ready?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PI Core: Render Report": {
+      "main": [
+        [
+          {
+            "node": "Create HTML File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PI Core: Report Ready?": {
+      "main": [
+        [
+          {
+            "node": "PI Core: Render Report",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "PI Core: Report Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "active": false,
+  "id": "cec1d4aa6a625670"
+}

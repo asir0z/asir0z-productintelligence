@@ -1,0 +1,88 @@
+LAGRANGE — ÜRÜN ZEKÂSI RAPORU
+PORTFOLIO Ürün Zekâsı
+
+Ürün:         Saved ceramic mug
+Pazar yeri:   amazon.com
+ASIN:         B0SAVED001
+Oluşturuldu:  2020-01-04T00:00:00.000Z
+
+============================================================
+
+ÜRÜN
+----
+  Başlık: Saved ceramic mug
+  Pazar yeri: amazon.com
+  ASIN: B0SAVED001
+  Kaynak URL: https://www.amazon.com/dp/B0SAVED001
+  Satıcı: —
+  Analiz zamanı: 2020-01-04T00:00:00.000Z
+  Veri: örnek kayıt (örnek veri)
+  Zekâ modu: DETERMINISTIC_ONLY
+
+GENEL BAKIŞ
+-----------
+  Mevcut metrikler: 1 / 1
+  Bulgular: 1
+  Uyarılar: 0
+
+FİYAT
+-----
+  Fiyat: 31.9 USD
+  Liste fiyatına göre indirim: —
+  Fiyat / liste fiyatı tutarlılığı: —
+
+PUAN VE YORUMLAR
+----------------
+  Puan: —
+  Yorum hacmi: —
+  Yanıtlanan sorular: —
+  Puan kutuplaşması: —
+  Puan / dağılım tutarlılığı: —
+  Yıldız dağılımı yorum kapsamı: —
+
+VERİ KALİTESİ
+-------------
+  Veri bütünlüğü: —
+  Kanıt güveni: —
+  Kaynak tazeliği: —
+  Puan / yorum sayısı tutarlılığı: —
+
+MÜŞTERİ MEMNUNİYETİ
+-------------------
+Bilinmiyor — müşteri memnuniyeti sinyali yok.
+
+NE DEĞİŞTİ
+----------
+Kullanılabilir bir puan dağılımı olan en az iki analiz gerekir — henüz yeterli geçmiş yok.
+
+PUAN SEYRİ
+----------
+En az iki analiz gerekir — henüz yeterli geçmiş yok.
+
+BULGULAR
+--------
+  - [price_observation] Saved price evidence
+
+MÜŞTERİ YORUMLARI
+-----------------
+Müşteri teması bulunamadı
+
+UYARILAR
+--------
+Uyarı yok.
+
+ÖNCEKİ GÖZLEME GÖRE DEĞİŞİKLİKLER
+---------------------------------
+  - Fiyat gözlemi: 30.9 → 31.9 USD (yükseldi %3.24)
+
+SINIFLANDIRILMIŞ DEĞİŞİKLİKLER (OLUMLU / OLUMSUZ)
+-------------------------------------------------
+Henüz karşılaştırılacak bir temel gözlem yok.
+
+GEÇMİŞ
+------
+Bu ürün için en az iki analiz gerekir.
+
+BİLİNMEYEN VERİLER
+------------------
+Bu yakalamada izlenen her metrik mevcut.

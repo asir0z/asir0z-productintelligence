@@ -1,0 +1,105 @@
+LAGRANGE — ÜRÜN ZEKÂSI RAPORU
+PORTFOLIO Ürün Zekâsı
+
+Ürün:         Katlanır Kamp Sandalyesi — Deluxe (ÇĞİÖŞÜ test)
+Pazar yeri:   UNKNOWN
+ASIN:         B0EXPORT01
+Oluşturuldu:  2026-09-05T21:58:13.998Z
+
+============================================================
+
+ÜRÜN
+----
+  Başlık: Katlanır Kamp Sandalyesi — Deluxe (ÇĞİÖŞÜ test)
+  Pazar yeri: UNKNOWN
+  ASIN: B0EXPORT01
+  Satıcı: Örnek Marka A.Ş. Store
+  Analiz zamanı: 2026-09-05T21:58:13.998Z
+  Veri: örnek kayıt (örnek veri)
+  Zekâ modu: DETERMINISTIC_ONLY
+
+GENEL BAKIŞ
+-----------
+  Mevcut metrikler: 13 / 15
+  Bulgular: 1
+  Uyarılar: 1
+
+FIYAT
+-----
+  Fiyat: 449.9 TRY
+  Liste fiyatına göre indirim: liste fiyatının %25 altında (449.9 / 599.9 TRY)
+  Fiyat / liste fiyatı tutarlılığı: fiyat liste fiyatının altında (liste − fiyat = 150 TRY)
+
+PUAN VE YORUMLAR
+----------------
+  Puan: 4.4 yıldız (iyi)
+  Yorum hacmi: 512 yorum (yüksek)
+  Yanıtlanan sorular: 12 yanıtlanan soru
+  Puan kutuplaşması: genel olarak olumlu (skor 0.42)
+  Puan / dağılım tutarlılığı: dağılım bildirilenin altında (min sapma 0.33)
+  Yıldız dağılımı yorum kapsamı: bilinmiyor — puan dağılımı yüzde tabanlı bir kaynak ve sayılabilir bir yorum toplamı taşımıyor
+
+VERI KALITESI
+-------------
+  Veri bütünlüğü: beklenen kanıtın %100 kadarı mevcut
+  Kanıt güveni: bilinmiyor — bu anlık görüntüde açık bir güven puanı taşıyan kanıt satırı yok
+  Kaynak tazeliği: 0 saat önce (taze)
+  Puan / yorum sayısı tutarlılığı: tutarlı
+
+MÜŞTERI MEMNUNIYETI
+-------------------
+  Seviye: sağlam
+  Olumlu (4-5 yıldız): 75%
+  Olumsuz (1-2 yıldız): 14%
+  Nötr (3 yıldız): 11%
+  Net memnuniyet: 61%
+  Kanıt gücü: yüksek
+
+NE DEĞIŞTI
+----------
+3 gözlem boyunca hiçbir yıldız kovası 2 puan veya daha fazla oynamadı.
+
+PUAN SEYRI
+----------
+Sağlık: iyileşiyor. Puan kalitesi 3.6 → 4.4 (+0.8); Müşteri memnuniyeti 75% → 75% (0 puan) — iyileşti — 0 saate yayılan 3 gözlem boyunca.
+  Puan kalitesi: 3.6 → 4.4 (yükseldi)
+  Müşteri memnuniyeti: 75% → 75% (sabit)
+
+BULGULAR
+--------
+  - [notable_discount] İlan, liste fiyatının %25 altında fiyatlanmış (449.9 / 599.9 TRY).
+
+UYARILAR
+--------
+  - kanıt güveni bilinmiyor: bu anlık görüntüde açık bir güven puanı taşıyan kanıt satırı yok
+
+ÖNCEKI GÖZLEME GÖRE DEĞIŞIKLIKLER
+---------------------------------
+  - Puan kalitesi: 4 → 4.4 (yükseldi %10)
+  - Toplu puan / dağılım tutarlılığı: 0 → 0.33 puan (+0.33)
+
+SINIFLANDIRILMIŞ DEĞIŞIKLIKLER (OLUMLU / OLUMSUZ)
+-------------------------------------------------
+Karşılaştırılan 15 metrikten 1 önemli değişiklik — 1 olumlu, 0 olumsuz.
+  - Puan kalitesi: 4 → 4.4 yıldız (olumlu)
+
+GEÇMIŞ
+------
+3 gözlem, 2026-09-05T21:58:13.979Z → 2026-09-05T21:58:13.996Z (0 saat aralık)
+  Fiyat gözlemi: 449.9 → 449.9 [sabit] (net 0, %0)
+  Puan kalitesi: 3.6 → 4.4 [yükseliyor] (net +0.8, %22.22)
+  Yorum hacmi: 512 → 512 [sabit] (net 0, %0)
+  Yanıtlanan soru sayısı: 12 → 12 [sabit] (net 0, %0)
+  Liste fiyatına göre indirim: 25 → 25 [sabit] (net 0)
+  Veri bütünlüğü: 1 → 1 [sabit] (net 0)
+  Kanıt güveni: 0 gözlem — yeterli veri yok
+  Puan kutuplaşması: 0.42 → 0.42 [sabit] (net 0)
+  Müşteri memnuniyeti: 0.75 → 0.75 [sabit] (net 0)
+  Toplu puan / dağılım tutarlılığı: 0.31 → 0.33 [dalgalı] (net +0.02)
+  Yıldız dağılımı yorum kapsamı: 0 gözlem — yeterli veri yok
+  Fiyat / liste fiyatı tutarlılığı: 150 → 150 [sabit] (net 0)
+
+BILINMEYEN VERILER
+------------------
+  - Yıldız dağılımı yorum kapsamı: puan dağılımı yüzde tabanlı bir kaynak ve sayılabilir bir yorum toplamı taşımıyor
+  - Kanıt güveni: bu anlık görüntüde açık bir güven puanı taşıyan kanıt satırı yok

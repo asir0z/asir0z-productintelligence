@@ -1,0 +1,46 @@
+{
+  "_fixture_note": "Golden expected normalization of raw-product.json — tests assert against this by evidenceType, not full deep-equality (ids/timestamps are generated).",
+  "listing": {
+    "platform": "amazon",
+    "externalId": "B0FIXTURE1",
+    "canonicalUrl": "https://www.amazon.com/dp/B0FIXTURE1",
+    "title": "Demo Handmade Ceramic Mug",
+    "brand": "Demo Samplebrand",
+    "status": "active"
+  },
+  "reviews": [],
+  "evidence": {
+    "listing_title": "Demo Handmade Ceramic Mug",
+    "brand": "Demo Samplebrand",
+    "price": { "amount": 34.9, "currency": "USD" },
+    "list_price": { "amount": 39.9, "currency": "USD" },
+    "rating": 4.4,
+    "review_count": 246,
+    "rating_distribution": {
+      "schemaVersion": "rating-distribution-v1",
+      "availability": "AVAILABLE",
+      "reason": null,
+      "sourceUnit": "percent",
+      "representedTotal": null,
+      "stars": {
+        "1": { "count": null, "share": 0.04, "sourceValue": 4, "roundingIncrementPercentagePoints": 1 },
+        "2": { "count": null, "share": 0.05, "sourceValue": 5, "roundingIncrementPercentagePoints": 1 },
+        "3": { "count": null, "share": 0.09, "sourceValue": 9, "roundingIncrementPercentagePoints": 1 },
+        "4": { "count": null, "share": 0.2, "sourceValue": 20, "roundingIncrementPercentagePoints": 1 },
+        "5": { "count": null, "share": 0.62, "sourceValue": 62, "roundingIncrementPercentagePoints": 1 }
+      }
+    },
+    "answered_questions": 3,
+    "availability": true,
+    "features": ["Hand-thrown stoneware", "Dishwasher safe", "Holds 350ml"],
+    "category_rank": [{ "category": "Mugs", "rank": 128 }],
+    "category": "Home & Kitchen > Kitchen & Dining > Drinkware > Mugs",
+    "variants": ["B0FIXTURE2", "B0FIXTURE3"],
+    "seller": "Demo Samplebrand Store",
+    "images": "https://example.invalid/demo-mug-thumb.jpg",
+    "provider_review_summary": {
+      "text": "Customers frequently praise the handmade look and mention packaging issues.",
+      "themeCount": 2
+    }
+  }
+}

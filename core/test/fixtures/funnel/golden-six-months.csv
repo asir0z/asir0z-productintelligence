@@ -1,0 +1,7 @@
+externalProductId,periodStart,periodEnd,measurementDefinition,impressions,sessions,productViews,addToCart,checkoutStarts,purchases
+STORE-PRODUCT-77,2026-01-01,2026-02-01,store-sessions-def-a,12000,1000,800,160,110,80
+STORE-PRODUCT-77,2026-02-01,2026-03-01,store-sessions-def-a,13000,1100,880,185,125,92
+STORE-PRODUCT-77,2026-03-01,2026-04-01,store-sessions-def-a,12500,1050,840,170,118,85
+STORE-PRODUCT-77,2026-04-01,2026-05-01,store-sessions-def-a,14000,1200,960,200,140,100
+STORE-PRODUCT-77,2026-05-01,2026-06-01,store-sessions-def-a,14500,1250,1000,210,146,104
+STORE-PRODUCT-77,2026-06-01,2026-07-01,store-sessions-def-a,15000,1300,1040,220,152,110

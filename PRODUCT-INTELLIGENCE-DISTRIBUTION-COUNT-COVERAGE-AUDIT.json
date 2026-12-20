@@ -1,0 +1,107 @@
+{
+  "slice": "distribution_count_coverage",
+  "date": "2026-08-31",
+  "status": "IMPLEMENTED",
+  "branch": "core/distribution-count-coverage",
+  "stackedOn": "core/answered-question-count",
+  "baseline": { "head": "44fa2d7", "note": "main d51cab6 + answered_question_count slice (PR #7)" },
+  "problem": "review_count and the star-bucket represented total are two independent source-derived totals that were never reconciled; mission §9 cross-metric consistency (count totals vs bucket totals).",
+  "sourceEvidence": {
+    "reviewCount": { "evidenceType": "review_count", "expected": "non-negative integer normalized_value" },
+    "distribution": {
+      "evidenceType": "rating_distribution",
+      "schema": "rating-distribution-v1",
+      "usedWhen": "availability === 'AVAILABLE' && sourceUnit === 'count' && representedTotal is a non-negative integer",
+      "representedTotal": "sum of the five explicit bucket counts, set by the normalizer"
+    },
+    "normalizerChanged": false,
+    "fixtureChanged": false
+  },
+  "metric": {
+    "key": "distribution_count_coverage",
+    "label": "Star-distribution review coverage",
+    "method": "distribution-count-coverage-v1",
+    "unit": "reviews",
+    "availableValueShape": { "reviewCount": "int", "bucketTotal": "int", "difference": "signed int", "classification": "string" },
+    "classifications": ["exact_match", "review_count_exceeds_buckets", "buckets_exceed_review_count"],
+    "tolerance": "none (exact integer counts)",
+    "tiered": false,
+    "emitsFinding": false
+  },
+  "unavailableReasons": {
+    "missing": "review_count and/or rating_distribution evidence is missing",
+    "malformedReviewCount": "review_count evidence is not a non-negative integer",
+    "distributionNotAvailable": "the distribution's own reason (malformed / EMPTY / insufficient)",
+    "percentageSource": "rating_distribution is a percentage source and carries no countable review total",
+    "noRepresentedTotal": "rating_distribution does not carry a non-negative integer represented total"
+  },
+  "historySemantics": {
+    "engine": "metric-history-v1",
+    "numericTrack": { "field": "difference", "unit": "reviews", "showPct": false },
+    "categoricalTrack": { "field": "classification", "kind": "string" },
+    "gapsInterpolated": false
+  },
+  "diffSemantics": {
+    "engine": "analysis-diff-v1",
+    "numericTrack": { "field": "difference", "unit": "reviews", "showPct": false },
+    "classificationNote": true,
+    "unchangedEmitsChange": false,
+    "stateTransitionEmitsFabricatedZero": false
+  },
+  "tests": {
+    "command": "cd core && node --test",
+    "sliceBaseline": 178,
+    "total": 192,
+    "delta": 14,
+    "deterministic": true,
+    "newFiles": ["core/test/distribution-count-coverage.test.js"],
+    "modifiedFiles": ["core/test/analysis-diff.test.js", "core/test/metric-history.test.js"],
+    "casesCovered": [
+      "missing review_count", "missing distribution", "non-integer review_count",
+      "negative review_count", "null review_count", "percentage-source distribution",
+      "malformed distribution", "EMPTY all-zero distribution", "exact match (zero gap)",
+      "positive gap", "negative gap", "review_count 0 vs real bucket total",
+      "diff classification note", "diff unchanged -> no change",
+      "diff AVAILABLE->UNAVAILABLE", "history numeric+categorical series with a gap"
+    ]
+  },
+  "dbGates": {
+    "disposableMigration": "PASS",
+    "integrityCheck": "ok",
+    "foreignKeyCheck": "PASS (no rows)",
+    "fixtureCliSmoke": "PASS (metric UNAVAILABLE for percentage-source fixture, cites both evidence ids; metricCount 12->13)"
+  },
+  "webGates": { "typecheck": "PASS", "lint": "PASS (0 warnings)", "build": "PASS", "sourceTouched": false },
+  "securityGates": {
+    "npmAuditWeb": "PASS (0 vulnerabilities)",
+    "coreDependencies": "none declared",
+    "secretScan": "PASS",
+    "gitDiffCheck": "PASS",
+    "avoidableWarnings": 0
+  },
+  "changes": {
+    "schema": false, "migration": false, "dependencies": false, "webUi": false,
+    "aiResearchhubclientapp": false, "normalizer": false, "fixtures": false, "deletedFiles": false
+  },
+  "limitations": [
+    "only reconciles against a count-unit distribution; current fixtures are percentage-source so the metric is UNAVAILABLE for them today",
+    "review_count and the star-bucket total are not guaranteed to describe the same population; a non-zero gap is a fact about the fields, not an error claim",
+    "an EMPTY all-zero distribution is UNAVAILABLE, not reconciled against review_count 0"
+  ],
+  "doesNotClaim": [
+    "fraud / review manipulation / fake-engagement / authenticity",
+    "product quality / popularity / demand",
+    "any causation",
+    "which source field is correct when they disagree",
+    "comparison or ranking across products"
+  ],
+  "git": {
+    "codeCommit": "f088cf6",
+    "auditCommit": "0ff724c",
+    "branch": "core/distribution-count-coverage",
+    "stackedOn": "core/answered-question-count",
+    "pr": 8,
+    "merged": false,
+    "mergeStatus": "PR #8 open against core/answered-question-count; merge after PR #7; NOT merged"
+  }
+}

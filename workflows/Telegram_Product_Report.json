@@ -1,0 +1,511 @@
+{
+  "name": "Telegram Product Report",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        80
+      ],
+      "id": "2c97ad79-e62b-5134-9d8c-9edc5fe4cf67",
+      "name": "Telegram Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json;\n\nconst message = input.message ?? input.edited_message;\n\nif (!message) {\n  throw new Error(\"Telegram mesajı bulunamadı.\");\n}\n\nconst chatId = message.chat?.id;\nconst userId = message.from?.id;\nconst username = message.from?.username ?? null;\nconst text = String(message.text ?? \"\").trim();\n\nif (!chatId) {\n  throw new Error(\"Telegram chat ID bulunamadı.\");\n}\n\n// Amazon storefront hosts accepted as product links (the same marketplaces\n// the Core's Amazon input parser recognizes). Another site, a look-alike such\n// as amazon.example.com, or a short link that would need a network lookup\n// (amzn.to, a.co) never yields an ASIN.\nconst AMAZON_HOSTS = new Set([\n  \"amazon.com\", \"amazon.co.uk\", \"amazon.de\", \"amazon.fr\", \"amazon.it\",\n  \"amazon.es\", \"amazon.ca\", \"amazon.com.mx\", \"amazon.co.jp\", \"amazon.in\",\n  \"amazon.com.tr\", \"amazon.com.au\", \"amazon.nl\", \"amazon.se\", \"amazon.pl\",\n  \"amazon.sg\", \"amazon.ae\", \"amazon.sa\", \"amazon.eg\", \"amazon.com.br\",\n]);\nconst SHORT_LINK_HOSTS = new Set([\"amzn.to\", \"amzn.eu\", \"amzn.asia\", \"a.co\"]);\n\n// An ASIN is read from a URL only from a product path; a 10-character word\n// elsewhere in a URL (title slug, search keyword, ref tag) is never an ASIN.\nconst URL_ASIN_PATTERN =\n  /\\/(?:dp|gp\\/product|gp\\/aw\\/d|exec\\/obidos\\/asin)\\/([A-Z0-9]{10})(?:[/?#]|$)/i;\n\n// Outside URLs only an unambiguous standalone token counts: a \"B0\" product\n// ASIN, or an ISBN-10 (book ASIN) whose check digit is valid.\nconst BARE_ASIN_PATTERN = /(?<![A-Za-z0-9])([Bb]0[A-Za-z0-9]{8}|[0-9]{9}[0-9Xx])(?![A-Za-z0-9])/g;\n\nfunction isValidIsbn10(value) {\n  let sum = 0;\n  for (let i = 0; i < 10; i++) {\n    const ch = value[i].toUpperCase();\n    const digit = ch === \"X\" && i === 9 ? 10 : Number(ch);\n    if (Number.isNaN(digit)) return false;\n    sum += digit * (10 - i);\n  }\n  return sum % 11 === 0;\n}\n\nfunction isValidAsin(value) {\n  return /^B0[A-Z0-9]{8}$/.test(value) || (/^[0-9]{9}[0-9X]$/.test(value) && isValidIsbn10(value));\n}\n\nconst urlCandidates = [];\nconst plainText = [];\nlet linkProblem = null;\n\nfor (const raw of text.split(/\\s+/).filter(Boolean)) {\n  const token = raw.replace(/^[(<\\[\"'«]+/, \"\").replace(/[)>\\]\"'».,;:!?]+$/, \"\");\n  const looksLikeUrl =\n    /^https?:\\/\\//i.test(token) || /^(?:[a-z0-9-]+\\.)+[a-z]{2,}(?::\\d+)?\\//i.test(token);\n  if (!looksLikeUrl) {\n    plainText.push(raw);\n    continue;\n  }\n\n  // Split host and path without the WHATWG URL global, which n8n's Code node\n  // sandbox does not provide. Userinfo (\"amazon.com@evil.com\") stays part of\n  // the host and so never matches an Amazon host.\n  const parts = token.match(/^(?:https?:\\/\\/)?([^\\/?#:\\s]+)(?::\\d+)?([\\/?#]\\S*)?$/i);\n  if (!parts) {\n    linkProblem ??= \"invalid_url\";\n    continue;\n  }\n  const url = { pathname: (parts[2] ?? \"/\").split(/[?#]/)[0] || \"/\" };\n\n  const host = parts[1].toLowerCase().replace(/^(?:www|smile|m)\\./, \"\");\n  if (SHORT_LINK_HOSTS.has(host)) {\n    linkProblem ??= \"short_link\";\n    continue;\n  }\n  if (!AMAZON_HOSTS.has(host)) {\n    linkProblem ??= \"not_amazon\";\n    continue;\n  }\n\n  const match = url.pathname.match(URL_ASIN_PATTERN);\n  if (!match) {\n    linkProblem ??= \"no_product_path\";\n    continue;\n  }\n  const urlAsin = match[1].toUpperCase();\n  if (!isValidAsin(urlAsin)) {\n    linkProblem ??= \"invalid_asin\";\n    continue;\n  }\n  urlCandidates.push({ asin: urlAsin, host });\n}\n\nconst bareCandidates = [...plainText.join(\" \").matchAll(BARE_ASIN_PATTERN)]\n  .map((m) => m[1].toUpperCase())\n  .filter(isValidAsin);\n\nconst asins = [...new Set([...urlCandidates.map((c) => c.asin), ...bareCandidates])];\n\nlet asin = null;\nlet amazonUrl = null;\nlet invalidReason = null;\n\nif (asins.length === 1) {\n  asin = asins[0];\n  const host = urlCandidates.find((c) => c.asin === asin)?.host ?? \"amazon.com\";\n  amazonUrl = `https://www.${host}/dp/${asin}`;\n} else if (asins.length > 1) {\n  invalidReason = \"ambiguous\";\n} else {\n  invalidReason = linkProblem ?? \"no_asin\";\n}\n\nconst isStartCommand = /^\\/start\\b/i.test(text);\nconst isHelpCommand = /^\\/help\\b/i.test(text);\n\nreturn [\n  {\n    json: {\n      chat_id: chatId,\n      user_id: userId,\n      username,\n      raw_text: text,\n      is_start_command: isStartCommand,\n      is_help_command: isHelpCommand,\n      valid_request: Boolean(amazonUrl && asin),\n      invalid_reason: invalidReason,\n      amazon_url: amazonUrl,\n      asin,\n    },\n  },\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        80
+      ],
+      "id": "8e001568-7af1-55bc-a427-4fde34e4940d",
+      "name": "Extract Request"
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "rowExists",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "pi_telegram_allowlist"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "chat_id",
+              "condition": "eq",
+              "keyValue": "={{ String($json.chat_id ?? '') }}"
+            }
+          ]
+        }
+      },
+      "id": "3d2ae0a6-e0eb-58c0-ab65-0b93aea94470",
+      "name": "Check Chat Allowlist",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        336,
+        240
+      ],
+      "notes": "Owner-only allowlist (fail-closed). Passes the request on only when the chat ID is a row of the n8n Data Table pi_telegram_allowlist (column chat_id, string). No match: no output, the execution ends silently with no Telegram reply and no call to Product Intelligence, Core or Apify. Missing table: the node errors and nothing is sent. IDs live only in the Data Table, never in this workflow."
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.is_start_command }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "id": "a3233bc9-baf1-45e5-8461-4b37145b82b1"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "start"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.is_help_command }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "id": "c4e5f6a7-b8c9-0123-def0-234567890abc"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "help"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "74115a4a-aaa9-4e32-b879-3e16cd6be9fe",
+                    "leftValue": "={{ $json.valid_request }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "valid"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        64
+      ],
+      "id": "32010809-cea4-576f-9474-701079952ee3",
+      "name": "Route Request"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "Merhaba 👋  Amazon ürün analiz botuna hoş geldin.  Bir Amazon ürün bağlantısı veya ASIN gönder:  https://www.amazon.com/dp/B0SAMPLE01  Ürün yorumları analiz edilerek yönetici özeti ve PDF raporu hazırlanacaktır.",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        -112
+      ],
+      "id": "f70373bb-c57f-5bdb-a0f7-1b48ed1472cf",
+      "name": "Send Welcome Message"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "Product Intelligence — yardım\n\nGeçerli girdi:\n• Amazon URL: https://www.amazon.com/dp/B0SAMPLE01\n• ASIN: B0SAMPLE01\n\nKomutlar:\n/start — hoş geldin mesajı\n/help — bu yardım\n\nBir ürün URL veya ASIN gönder; PDF rapor aynı sohbete iletilir.\n\nGizlilik: API anahtarı veya şifre göndermeyin.",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        -16
+      ],
+      "id": "3a07e1b9-aa21-595b-8bd5-4f97609588f3",
+      "name": "Send Help Message"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "Geçerli bir Amazon ürün bağlantısı veya ASIN bulamadım.  Şunlardan birini gönder:  https://www.amazon.com/dp/B0SAMPLE01  veya  B0SAMPLE01",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        272
+      ],
+      "id": "af5dc583-dbaa-5263-8418-9ea8954c1c01",
+      "name": "Send Invalid Request"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ `Rapor hazırlanıyor. 🔍\n\nASIN: ${$(\"Extract Request\").first().json.asin}\n\nÜrün yorumları analiz ediliyor ve PDF raporu oluşturuluyor.` }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        80
+      ],
+      "id": "80356e50-acf3-582e-922e-bf4686eddbb2",
+      "name": "Send Processing Message"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fa02cee9-9045-475c-bb2e-33620cadc08a",
+              "name": "=amazon_url",
+              "value": "={{ $(\"Extract Request\").first().json.amazon_url }}",
+              "type": "string"
+            },
+            {
+              "id": "22397f66-a98d-43e5-a8e4-5210d3e7195c",
+              "name": "=asin",
+              "value": "={{ $(\"Extract Request\").first().json.asin }}",
+              "type": "string"
+            },
+            {
+              "id": "1f9178a5-317d-4230-8904-d698292fa489",
+              "name": "=chat_id",
+              "value": "={{ Number($(\"Extract Request\").first().json.chat_id) }}",
+              "type": "number"
+            },
+            {
+              "id": "c3d8e9f0-1a2b-4c5d-8e9f-0a1b2c3d4e5f",
+              "name": "brand_context",
+              "value": "={{ ($('Extract Request').first().json.brand_context ?? '').toString().trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        80
+      ],
+      "id": "6cb0bec4-cd64-53d6-9284-17c22289d2ab",
+      "name": "Prepare Workflow Input"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "SET_LOCAL_WORKFLOW_ID",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        1088,
+        80
+      ],
+      "id": "9762a183-2757-5739-9f94-786980d6eb98",
+      "name": "Run Product Intelligence",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "sendDocument",
+        "chatId": "={{ $json.chat_id }}",
+        "binaryData": true,
+        "additionalFields": {
+          "caption": "={{ (() => { const s = $json.delivery_summary ?? {}; const f = s.findings ?? {}; const actions = Array.isArray(s.recommendedActions) ? s.recommendedActions : []; return [\n  'Rapor tamamlandı. ✅',\n  '',\n  s.title ? `Ürün: ${s.title}` : null,\n  `ASIN: ${s.identity?.externalId ?? '—'}`,\n  `Bulgular: ${f.total ?? '—'} (risk: ${f.risks ?? '—'}, fırsat: ${f.opportunities ?? '—'})`,\n  s.intelligence?.mode === 'PROVIDER_UNAVAILABLE' ? 'Yapay zekâ yorumu bu raporda kullanılamadı.' : null,\n  '',\n  'Önerilen aksiyonlar:',\n  actions.map((a, i) => `${i + 1}. ${a.summary}`).join('\\n') || '—',\n  '',\n  \"Detaylar PDF'te.\"\n].filter((line) => line !== null).join('\\n'); })() }}"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1408,
+        80
+      ],
+      "id": "d608ccb0-abc1-5ee3-a650-0e2a3f1dd5fe",
+      "name": "Send PDF Report"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0e7b4c91-2d58-4f6a-a3c7-9b1e5d8f2a64",
+              "leftValue": "={{ $json.success === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1184,
+        80
+      ],
+      "id": "0a882670-7b2d-5575-bedf-13c62a7d1f5a",
+      "name": "Report Ready?"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Formats the Telegram reply for a report that could not be produced.\n// Maps the Core's stable error codes to Turkish; never forwards Core's raw\n// (English, operator-facing) message or an internal n8n error text.\nconst item = $input.first().json;\nconst request = $(\"Prepare Workflow Input\").first().json;\nconst code =\n  item.success === false && typeof item.error?.code === \"string\"\n    ? item.error.code\n    : \"DELIVERY_FAILED\";\nconst asin = item.requested_asin ?? request.asin ?? null;\nconst product = asin ? ` (ASIN: ${asin})` : \"\";\n\nconst MESSAGES = {\n  NO_REUSABLE_CAPTURE:\n    `Bu ürün için analiz edilebilecek kayıtlı ürün verisi yok${product}. ` +\n    \"Yeni veri toplama şu anda kapalı olduğu için rapor oluşturulamadı.\",\n  STALE_CAPTURE:\n    `Bu ürün için kayıtlı ürün verisi güncelliğini yitirmiş${product}. ` +\n    \"Yeni veri toplama şu anda kapalı olduğu için güncel olmayan veriyle rapor oluşturulmadı.\",\n  INVALID_INPUT:\n    `Gönderdiğin bağlantı veya ASIN geçerli görünmüyor${product}. ` +\n    \"Bir Amazon ürün bağlantısı veya 10 karakterlik ASIN gönder.\",\n  UNSUPPORTED_MARKETPLACE:\n    `Bu pazar yeri henüz desteklenmiyor${product}. Şu an yalnızca Amazon ürünleri analiz edilebiliyor.`,\n  RATE_LIMITED:\n    `Veri sağlayıcı şu anda yoğun${product}. Birkaç dakika sonra tekrar dene.`,\n  AUTH_REQUIRED:\n    `Ürün verisi alınamadı${product}: veri sağlayıcı bağlantısı yapılandırılmamış.`,\n  ACQUISITION_FAILED:\n    `Ürün verisi alınırken bir sorun oluştu${product}. Rapor oluşturulamadı.`,\n  PAYLOAD_INVALID:\n    `Ürün verisi beklenmeyen biçimde geldi${product}. Rapor oluşturulamadı.`,\n  PARTIAL_DATA:\n    `Ürün verisi eksik geldi${product}. Rapor oluşturulamadı.`\n};\nconst text =\n  MESSAGES[code] ??\n  `Rapor oluşturulurken beklenmeyen bir hata oluştu${product}. Lütfen daha sonra tekrar dene.`;\n\nreturn [\n  {\n    json: {\n      chat_id: request.chat_id,\n      error_code: code,\n      text: `Rapor oluşturulamadı. ⚠️\\n\\n${text}`\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1280,
+        272
+      ],
+      "id": "cbb6642e-a3e9-54bb-8ac5-0062597ac966",
+      "name": "Build Report Error Message"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1504,
+        272
+      ],
+      "id": "e8cbf9e5-4842-5e67-b2a0-21e5801efc66",
+      "name": "Send Report Error"
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Extract Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Request": {
+      "main": [
+        [
+          {
+            "node": "Check Chat Allowlist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Request": {
+      "main": [
+        [
+          {
+            "node": "Send Welcome Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Help Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Processing Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Invalid Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Processing Message": {
+      "main": [
+        [
+          {
+            "node": "Prepare Workflow Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Workflow Input": {
+      "main": [
+        [
+          {
+            "node": "Run Product Intelligence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Product Intelligence": {
+      "main": [
+        [
+          {
+            "node": "Report Ready?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Report Error Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Report Ready?": {
+      "main": [
+        [
+          {
+            "node": "Send PDF Report",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Report Error Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Report Error Message": {
+      "main": [
+        [
+          {
+            "node": "Send Report Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Chat Allowlist": {
+      "main": [
+        [
+          {
+            "node": "Route Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "active": false,
+  "id": "8fe4464db6bf59eb"
+}

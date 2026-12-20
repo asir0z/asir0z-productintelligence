@@ -1,0 +1,123 @@
+{
+  "slice": "answered_question_count",
+  "date": "2026-08-31",
+  "status": "IMPLEMENTED",
+  "branch": "core/answered-question-count",
+  "baseline": {
+    "ref": "main",
+    "head": "d51cab6",
+    "note": "Merge pull request #6 from portfolio/core/rating-consistency"
+  },
+  "pr6_disposition": {
+    "action": "normal_merge",
+    "mergeCommit": "d51cab6",
+    "rationale": "Mission handoff §6-§7 designates PR #6 as the canonical continuation point (Strategy A). It was CLEAN, MERGEABLE, 160/160 green, contained only the rating-consistency slice, and carried no human/physical validation blocker.",
+    "localMainFastForward": "e6efe3b..d51cab6"
+  },
+  "problem": "answered_questions Evidence exists on main but no deterministic metric consumed it; capture-over-capture tracking needs a first-class numeric metric.",
+  "sourceEvidence": {
+    "evidenceType": "answered_questions",
+    "sourceType": "third_party_provider",
+    "sourceMethod": "apify",
+    "contract": {
+      "absent": "no evidence row",
+      "malformed": "row with normalized_value null (null, string, negative, non-integer source)",
+      "valid": "row with normalized_value = integer >= 0"
+    },
+    "normalizerChanged": false,
+    "fixtureChanged": false
+  },
+  "metric": {
+    "key": "answered_question_count",
+    "label": "Answered question count",
+    "method": "answered-question-count-v1",
+    "unit": "questions",
+    "availableValueShape": { "count": "integer >= 0" },
+    "tiered": false,
+    "emitsFinding": false,
+    "states": {
+      "absent": { "state": "UNAVAILABLE", "reason": "no answered_questions evidence captured", "evidenceIds": [] },
+      "malformed": { "state": "UNAVAILABLE", "reason": "answered_questions evidence is present but not a non-negative integer", "citesEvidenceId": true },
+      "validZero": { "state": "AVAILABLE", "value": { "count": 0 } },
+      "validPositive": { "state": "AVAILABLE", "value": { "count": "n" } }
+    }
+  },
+  "historySemantics": {
+    "engine": "metric-history-v1",
+    "numericTrack": { "field": "count", "unit": "questions", "showPct": true },
+    "categoricalTrack": null,
+    "gapsInterpolated": false,
+    "pctFromZeroBaseline": null,
+    "insufficientDataThreshold": "< 2 AVAILABLE points"
+  },
+  "diffSemantics": {
+    "engine": "analysis-diff-v1",
+    "numericTrack": { "field": "count", "unit": "questions", "showPct": true },
+    "unchangedEmitsChange": false,
+    "stateTransitionEmitsFabricatedZero": false
+  },
+  "tests": {
+    "command": "cd core && node --test",
+    "baseline": 160,
+    "total": 178,
+    "delta": 18,
+    "deterministic": true,
+    "newFiles": ["core/test/answered-question-count.test.js"],
+    "modifiedFiles": ["core/test/analysis-diff.test.js", "core/test/metric-history.test.js"],
+    "casesCovered": [
+      "absent", "null", "malformed string", "negative", "non-integer", "zero",
+      "positive integer", "transition unavailable->available",
+      "transition available->unavailable", "0->positive", "positive->positive",
+      "unchanged value", "gap preservation / no interpolation",
+      "end-to-end fixture wiring", "no finding emitted"
+    ]
+  },
+  "dbGates": {
+    "disposableMigration": "PASS",
+    "integrityCheck": "ok",
+    "foreignKeyCheck": "PASS (no rows)",
+    "fixtureCliSmoke": "PASS (answered_question_count AVAILABLE {count:3}, metricCount 11->12)"
+  },
+  "webGates": {
+    "typecheck": "PASS",
+    "lint": "PASS (0 warnings)",
+    "build": "PASS",
+    "sourceTouched": false
+  },
+  "securityGates": {
+    "npmAuditWeb": "PASS (0 vulnerabilities)",
+    "coreDependencies": "none declared",
+    "secretScan": "PASS",
+    "gitDiffCheck": "PASS",
+    "avoidableWarnings": 0
+  },
+  "changes": {
+    "schema": false,
+    "migration": false,
+    "dependencies": false,
+    "webUi": false,
+    "aiResearchhubclientapp": false,
+    "normalizer": false,
+    "fixtures": false,
+    "deletedFiles": false
+  },
+  "limitations": [
+    "answered_questions not added to EXPECTED_EVIDENCE_TYPES (data_completeness) — deferred to its own completeness-scope slice",
+    "describes only the reported count at capture time; provider refresh cadence unknown",
+    "a semantically-wrong but well-typed integer is indistinguishable from a correct one and treated as AVAILABLE"
+  ],
+  "doesNotClaim": [
+    "higher count => higher quality / popularity / demand / conversion / legitimacy / commercial success",
+    "any causation",
+    "fraud / manipulation / fake-engagement / authenticity",
+    "comparison or ranking judgment"
+  ],
+  "git": {
+    "codeCommit": "3bbfcd2",
+    "auditCommit": "208f25f",
+    "branch": "core/answered-question-count",
+    "pr": 7,
+    "merged": false,
+    "mergeStatus": "PR #7 open for review; NOT merged per mission §15 step 9"
+  }
+}

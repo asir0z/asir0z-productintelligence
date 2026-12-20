@@ -1,0 +1,8 @@
+[
+  { "externalProductId": "SELLER-SKU-001", "periodStart": "2026-01-01", "periodEnd": "2026-02-01", "unitsSold": 450, "returnUnits": 50, "grossRevenue": { "amount": 14355, "currency": "USD" } },
+  { "externalProductId": "SELLER-SKU-001", "periodStart": "2026-02-01", "periodEnd": "2026-03-01", "unitsSold": 480, "returnUnits": 55, "grossRevenue": { "amount": 15312, "currency": "USD" } },
+  { "externalProductId": "SELLER-SKU-001", "periodStart": "2026-03-01", "periodEnd": "2026-04-01", "unitsSold": 500, "returnUnits": 60, "grossRevenue": { "amount": 15950, "currency": "USD" } },
+  { "externalProductId": "SELLER-SKU-001", "periodStart": "2026-04-01", "periodEnd": "2026-05-01", "unitsSold": 520, "returnUnits": 65, "grossRevenue": { "amount": 16588, "currency": "USD" } },
+  { "externalProductId": "SELLER-SKU-001", "periodStart": "2026-05-01", "periodEnd": "2026-06-01", "unitsSold": 540, "returnUnits": 68, "grossRevenue": { "amount": 17226, "currency": "USD" } },
+  { "externalProductId": "SELLER-SKU-001", "periodStart": "2026-06-01", "periodEnd": "2026-07-01", "unitsSold": 560, "returnUnits": 72, "grossRevenue": { "amount": 17864, "currency": "USD" } }
+]

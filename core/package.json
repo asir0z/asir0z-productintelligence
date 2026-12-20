@@ -1,0 +1,16 @@
+{
+  "name": "@portfolio/product-intelligence-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Product Intelligence domain model and SQLite persistence — marketplace-independent, no external service dependency.",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "test": "node --import ./test-support/isolated-env.js --test",
+    "inspect-amazon": "node src/cli.js inspect-amazon",
+    "report-amazon": "node src/cli.js report-amazon",
+    "demo:samplebrand": "node demo/samplebrand-demo.js"
+  }
+}

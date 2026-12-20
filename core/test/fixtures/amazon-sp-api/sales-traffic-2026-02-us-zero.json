@@ -1,0 +1,95 @@
+{
+  "reportSpecification": {
+    "reportType": "GET_SALES_AND_TRAFFIC_REPORT",
+    "reportOptions": {
+      "dateGranularity": "MONTH",
+      "asinGranularity": "CHILD"
+    },
+    "dataStartTime": "2026-02-01",
+    "dataEndTime": "2026-02-28",
+    "marketplaceIds": [
+      "ATVPDKIKX0DER"
+    ]
+  },
+  "salesAndTrafficByDate": [
+    {
+      "date": "2026-02-01",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 0,
+          "currencyCode": "USD"
+        },
+        "unitsOrdered": 0,
+        "totalOrderItems": 0,
+        "averageSalesPerOrderItem": {
+          "amount": 0,
+          "currencyCode": "USD"
+        },
+        "averageUnitsPerOrderItem": 0,
+        "averageSellingPrice": {
+          "amount": 0,
+          "currencyCode": "USD"
+        },
+        "unitsRefunded": 7,
+        "refundRate": 5.83,
+        "claimsGranted": 0,
+        "claimsAmount": {
+          "amount": 0,
+          "currencyCode": "USD"
+        },
+        "shippedProductSales": {
+          "amount": 0,
+          "currencyCode": "USD"
+        },
+        "unitsShipped": 0,
+        "ordersShipped": 0
+      },
+      "trafficByDate": {
+        "browserPageViews": 0,
+        "mobileAppPageViews": 0,
+        "pageViews": 0,
+        "browserSessions": 0,
+        "mobileAppSessions": 0,
+        "sessions": 0,
+        "buyBoxPercentage": 97.5,
+        "orderItemSessionPercentage": 6.0,
+        "unitSessionPercentage": 42.0,
+        "averageOfferCount": 1,
+        "averageParentItems": 2,
+        "feedbackReceived": 3,
+        "negativeFeedbackReceived": 0,
+        "receivedNegativeFeedbackRate": 0.0
+      }
+    }
+  ],
+  "salesAndTrafficByAsin": [
+    {
+      "parentAsin": "B0FIXPARNT",
+      "childAsin": "B0FIXTURE1",
+      "salesByAsin": {
+        "unitsOrdered": 0,
+        "orderedProductSales": {
+          "amount": 0,
+          "currencyCode": "USD"
+        },
+        "totalOrderItems": 0
+      },
+      "trafficByAsin": {
+        "browserSessions": 0,
+        "mobileAppSessions": 0,
+        "sessions": 0,
+        "browserSessionPercentage": 12.5,
+        "mobileAppSessionPercentage": 8.25,
+        "sessionPercentage": 20.75,
+        "browserPageViews": 0,
+        "mobileAppPageViews": 0,
+        "pageViews": 0,
+        "browserPageViewsPercentage": 11.0,
+        "mobileAppPageViewsPercentage": 9.5,
+        "pageViewsPercentage": 20.5,
+        "buyBoxPercentage": 97.5,
+        "unitSessionPercentage": 0.0
+      }
+    }
+  ]
+}

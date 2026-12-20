@@ -1,0 +1,115 @@
+{
+  "reportSpecification": {
+    "reportType": "GET_SALES_AND_TRAFFIC_REPORT",
+    "reportOptions": {
+      "dateGranularity": "MONTH",
+      "asinGranularity": "CHILD"
+    },
+    "dataStartTime": "2026-01-01",
+    "dataEndTime": "2026-01-31",
+    "marketplaceIds": [
+      "A1F83G8C2ARO7P"
+    ]
+  },
+  "salesAndTrafficByDate": [
+    {
+      "date": "2026-01-01",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 1650.0,
+          "currencyCode": "GBP"
+        },
+        "unitsOrdered": 55,
+        "totalOrderItems": 50,
+        "averageSalesPerOrderItem": {
+          "amount": 33.0,
+          "currencyCode": "GBP"
+        },
+        "averageUnitsPerOrderItem": 1.1,
+        "averageSellingPrice": {
+          "amount": 30.0,
+          "currencyCode": "GBP"
+        },
+        "unitsRefunded": 7,
+        "refundRate": 5.83,
+        "claimsGranted": 0,
+        "claimsAmount": {
+          "amount": 0,
+          "currencyCode": "GBP"
+        },
+        "shippedProductSales": {
+          "amount": 1650.0,
+          "currencyCode": "GBP"
+        },
+        "unitsShipped": 55,
+        "ordersShipped": 50
+      },
+      "trafficByDate": {
+        "browserPageViews": 665,
+        "mobileAppPageViews": 285,
+        "pageViews": 950,
+        "browserSessions": 489,
+        "mobileAppSessions": 211,
+        "sessions": 700,
+        "buyBoxPercentage": 97.5,
+        "orderItemSessionPercentage": 6.0,
+        "unitSessionPercentage": 42.0,
+        "averageOfferCount": 1,
+        "averageParentItems": 2,
+        "feedbackReceived": 3,
+        "negativeFeedbackReceived": 0,
+        "receivedNegativeFeedbackRate": 0.0
+      }
+    }
+  ],
+  "salesAndTrafficByAsin": [
+    {
+      "parentAsin": "B0FIXPARNT",
+      "childAsin": "B0FIXTURE1",
+      "salesByAsin": {
+        "unitsOrdered": 55,
+        "orderedProductSales": {
+          "amount": 1650.0,
+          "currencyCode": "GBP"
+        },
+        "totalOrderItems": 50,
+        "unitsOrderedB2B": 9,
+        "orderedProductSalesB2B": {
+          "amount": 287.1,
+          "currencyCode": "GBP"
+        },
+        "totalOrderItemsB2B": 7
+      },
+      "trafficByAsin": {
+        "browserSessions": 489,
+        "mobileAppSessions": 211,
+        "sessions": 700,
+        "browserSessionPercentage": 12.5,
+        "mobileAppSessionPercentage": 8.25,
+        "sessionPercentage": 20.75,
+        "browserPageViews": 665,
+        "mobileAppPageViews": 285,
+        "pageViews": 950,
+        "browserPageViewsPercentage": 11.0,
+        "mobileAppPageViewsPercentage": 9.5,
+        "pageViewsPercentage": 20.5,
+        "buyBoxPercentage": 97.5,
+        "unitSessionPercentage": 42.0,
+        "browserSessionsB2B": 40,
+        "mobileAppSessionsB2B": 10,
+        "sessionsB2B": 50,
+        "browserSessionPercentageB2B": 1.5,
+        "mobileAppSessionPercentageB2B": 0.5,
+        "sessionPercentageB2B": 2.0,
+        "browserPageViewsB2B": 60,
+        "mobileAppPageViewsB2B": 15,
+        "pageViewsB2B": 75,
+        "browserPageViewsPercentageB2B": 1.25,
+        "mobileAppPageViewsPercentageB2B": 0.75,
+        "pageViewsPercentageB2B": 2.0,
+        "buyBoxPercentageB2B": 95.0,
+        "unitSessionPercentageB2B": 33.0
+      }
+    }
+  ]
+}

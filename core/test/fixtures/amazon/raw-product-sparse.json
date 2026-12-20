@@ -1,0 +1,12 @@
+{
+  "_fixture_note": "Deliberately sparse fixture for testing UNKNOWN/missing-field semantics — no reviews, no rating, no price, no reviewer or seller data.",
+  "asin": "B0SPARSE01",
+  "url": "https://www.amazon.com/dp/B0SPARSE01",
+  "title": "Demo Sparse-Data Product",
+  "brand": null,
+  "price": null,
+  "inStock": null,
+  "stars": "N/A",
+  "reviewsCount": null,
+  "features": []
+}
