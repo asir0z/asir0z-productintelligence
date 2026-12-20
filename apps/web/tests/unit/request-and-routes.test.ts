@@ -69,7 +69,7 @@ test("route inventory: every API route is authenticated except the explicit publ
 test("pages and owner actions enforce roles on the server", () => {
   const read = (p: string) => readFileSync(join(WEB, p), "utf8");
   assert.match(read("app/console/page.tsx"), /requirePageUser\(STAFF, "\/console"\)/);
-  assert.match(read("app/console/users/developer"), /requirePageUser\(OWNER_ONLY, "\/console\/users"\)/);
+  assert.match(read("app/console/users/page.tsx"), /requirePageUser\(OWNER_ONLY, "\/console\/users"\)/);
   assert.match(read("app/legacy-demo/page.tsx"), /requirePageUser\(STAFF, "\/legacy-demo"\)/);
   const actions = read("lib/auth/actions.ts");
   for (const name of ["createAdminAction", "setUserActiveAction", "revokeSessionsAction"]) {
